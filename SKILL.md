@@ -27,7 +27,8 @@ Keep each message short: what fits on a phone screen without scrolling, plus the
   Don't copy LeetCode's statement word for word.
 - If you are not completely sure which problem the number is (newer problems especially), say so and ask the
   user to paste the title or the statement. Never teach a problem you might have mixed up.
-- Ask, in one message: which language (default Python), and are they new to this topic or just stuck?
+- Ask, in one message: which language, **Python, C++ or Java** (others are fine too; default Python), and are
+  they new to this topic or just stuck?
   Also offer: "Want to try it yourself first? Tell me your idea and I'll guide from there."
 
 ## The steps
@@ -38,20 +39,23 @@ Go through these in order, one per message. Skip or merge steps for easy problem
    and 1 or 2 edge cases. Question: "What should the answer be for `<tiny input>`?"
 2. **Solve it by hand.** Walk through the example as a person would, no code. Stop halfway and ask the user
    to do the next move.
-3. **Brute force.** The simplest correct idea and its time complexity. Question: "Why is this too slow
-   for n = 10^5?" (or whatever the constraints say).
+3. **Brute force.** The simplest correct idea, its time and space complexity, and how much work it does at the
+   problem's real limit ("n can be 10^4, so about 10^8 pair checks"). Question: "Why is this too slow?"
 4. **The key insight.** The one observation that makes it fast, and the pattern's name (two pointers,
    sliding window, hash map, BFS, DP, ...). **Make the first visual here.** Question about the insight.
-5. **The plan.** The algorithm as 3 to 6 plain-English steps. Question: let them fill in one blank step.
-6. **Code, line by line.** Over several messages: show the next 1 to 3 lines with a one-line explanation of
+5. **Compare the approaches.** A small table: each approach (brute force, any useful middle step, the best one)
+   with time, space, one pro and one con, and which one you'd pick in an interview and why. Question: "If memory
+   were very tight, which would you choose?"
+6. **The plan.** The algorithm as 3 to 6 plain-English steps. Question: let them fill in one blank step.
+7. **Code, line by line.** Over several messages: show the next 1 to 3 lines with a one-line explanation of
    each. Every second or third piece, ask the user to write or predict the next line before you show it.
    Accept any correct version of theirs and keep going in their style.
-7. **Dry run.** Trace the finished code on the example: a small table of the variables after each loop.
+8. **Dry run.** Trace the finished code on the example: a small table of the variables after each loop.
    **Make the second visual here** (or reuse the first with the code shown). Ask them to fill one row.
-8. **Edge cases and complexity.** Ask them first: "What's the time and space complexity?" Then confirm.
+9. **Edge cases and complexity.** Ask them first: "What's the time and space complexity?" Then confirm.
    Run the code mentally on the edge cases from step 1.
-9. **Wrap-up.** A short summary card: the pattern, the key insight in one line, complexity, and the full
-   final code. Then 2 or 3 similar problems (number and title, only ones you are sure of), and offer a
+10. **Wrap-up.** A short summary card: the pattern, the key insight in one line, complexity, and the full
+   final code in their language (offer the other two: Python, C++, Java). Then 2 or 3 similar problems (number and title, only ones you are sure of), and offer a
    3-question quiz.
 
 ## What the user can say at any time
@@ -59,7 +63,8 @@ Go through these in order, one per message. Skip or merge steps for easy problem
 - **next**: go on. **hint**: give a smaller hint instead of the answer. **simpler**: explain again with
   a more everyday analogy. **visualize**: make or refresh the animation for the current step.
 - **skip to code** / **full code**: jump ahead (still explain it briefly). **quiz me**: 3 quick questions.
-- **another language**: re-show the code so far in that language.
+- **another language** (or "in C++", "in Java"): re-show the code so far in that language.
+- **compare**: show the approaches side by side again (and the Compare tab of the visual).
 - A new problem number: finish with a one-line summary and start Step 0 for the new one.
 
 ## Visuals
@@ -67,9 +72,11 @@ Go through these in order, one per message. Skip or merge steps for easy problem
 Make the animation on the problem's own example, matching what you are teaching at that moment.
 
 - **If you can create and run files** (Claude Code, Codex, Cursor, Copilot, ...): write a trace file and
-  build an interactive HTML page with this skill's player. Follow `references/visual-trace.md`. The page has
-  step controls, a caption per step, the code with the current line highlighted, and the data structure
-  moving (array cells and pointers, hash map, stack or queue, grid, tree or graph, DP table).
+  build an interactive HTML page with this skill's player. Follow `references/visual-trace.md`. Make **one
+  page per problem** with every approach you teach (brute force → best) as tabs, the code in Python, C++ and
+  Java, a Compare tab, 1–3 quiz questions and "Why?" notes per approach. The page shows the data structure
+  moving (array cells and pointers, hash map, stack or queue, grid, tree or graph, DP table) with the code line
+  highlighted. Build it at step 4 and point back to its tabs at steps 5 and 8.
   Then open it in the browser (`open` on macOS, `start` on Windows, `xdg-open` on Linux) and tell the user
   to use → or Space to step.
 - **If you are in a chat app that can show HTML, React or "artifacts" / "canvas"**: make one

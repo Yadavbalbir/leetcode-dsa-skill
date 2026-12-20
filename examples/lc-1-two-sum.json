@@ -3,382 +3,794 @@
  "title": "Two Sum",
  "difficulty": "Easy",
  "tags": [
-  "Hash map",
-  "O(n)"
+  "Array",
+  "Hash map"
  ],
- "input": "nums = [11,2,15,7,3], target = 9",
- "code": {
-  "lang": "python",
-  "lines": [
-   "def twoSum(nums, target):",
-   "    seen = {}            # value -> index",
-   "    for i, x in enumerate(nums):",
-   "        need = target - x",
-   "        if need in seen:",
-   "            return [seen[need], i]",
-   "        seen[x] = i"
-  ]
- },
- "frames": [
+ "maxN": 10000,
+ "summary": "You get a list of numbers and a target. Find the **two positions** whose numbers add up to the target, and return those positions. Exactly one pair works, and you can't use the same position twice.",
+ "input": "nums = [11, 2, 15, 7, 3], target = 9 → [1, 3]",
+ "approaches": [
   {
-   "caption": "We want two numbers that add up to **9**. Start with an empty hash map `seen`.",
-   "line": 2,
-   "nums": {
-    "type": "array",
-    "name": "nums",
-    "values": [
-     11,
-     2,
-     15,
-     7,
-     3
-    ]
-   },
-   "seen": {
-    "type": "map",
-    "name": "seen",
-    "entries": []
-   },
-   "vars": {
-    "target": 9
-   },
-   "phase": "Idea"
-  },
-  {
-   "caption": "i = 0: pick **11**.",
-   "line": 3,
-   "nums": {
-    "type": "array",
-    "values": [
-     11,
-     2,
-     15,
-     7,
-     3
-    ],
-    "pointers": {
-     "i": 0
-    },
-    "states": {
-     "0": "active"
-    }
-   },
-   "vars": {
-    "target": 9,
-    "i": 0,
-    "x": 11
-   },
-   "phase": "Scan"
-  },
-  {
-   "caption": "Its partner must be `9 - 11` = **-2**.",
-   "line": 4,
-   "vars": {
-    "target": 9,
-    "i": 0,
-    "x": 11,
-    "need": -2
-   }
-  },
-  {
-   "caption": "Is -2 in `seen`? No.",
-   "line": 5
-  },
-  {
-   "caption": "Remember **11 → 0** in the map, so a later number can find it in O(1).",
-   "line": 7,
-   "seen": {
-    "type": "map",
-    "name": "seen",
-    "entries": [
-     [
-      11,
-      0
-     ]
-    ],
-    "highlight": [
-     11
-    ]
-   },
-   "nums": {
-    "type": "array",
-    "values": [
-     11,
-     2,
-     15,
-     7,
-     3
-    ],
-    "pointers": {
-     "i": 0
-    },
-    "states": {
-     "0-0": "done"
-    }
-   }
-  },
-  {
-   "caption": "i = 1: pick **2**.",
-   "line": 3,
-   "nums": {
-    "type": "array",
-    "values": [
-     11,
-     2,
-     15,
-     7,
-     3
-    ],
-    "pointers": {
-     "i": 1
-    },
-    "states": {
-     "1": "active"
-    }
-   },
-   "vars": {
-    "target": 9,
-    "i": 1,
-    "x": 2
-   }
-  },
-  {
-   "caption": "Its partner must be `9 - 2` = **7**.",
-   "line": 4,
-   "vars": {
-    "target": 9,
-    "i": 1,
-    "x": 2,
-    "need": 7
-   }
-  },
-  {
-   "caption": "Is 7 in `seen`? No.",
-   "line": 5
-  },
-  {
-   "caption": "Remember **2 → 1** in the map, so a later number can find it in O(1).",
-   "line": 7,
-   "seen": {
-    "type": "map",
-    "name": "seen",
-    "entries": [
-     [
-      11,
-      0
-     ],
-     [
-      2,
-      1
-     ]
-    ],
-    "highlight": [
-     2
-    ]
-   },
-   "nums": {
-    "type": "array",
-    "values": [
-     11,
-     2,
-     15,
-     7,
-     3
-    ],
-    "pointers": {
-     "i": 1
-    },
-    "states": {
-     "0-1": "done"
-    }
-   }
-  },
-  {
-   "caption": "i = 2: pick **15**.",
-   "line": 3,
-   "nums": {
-    "type": "array",
-    "values": [
-     11,
-     2,
-     15,
-     7,
-     3
-    ],
-    "pointers": {
-     "i": 2
-    },
-    "states": {
-     "2": "active"
-    }
-   },
-   "vars": {
-    "target": 9,
-    "i": 2,
-    "x": 15
-   }
-  },
-  {
-   "caption": "Its partner must be `9 - 15` = **-6**.",
-   "line": 4,
-   "vars": {
-    "target": 9,
-    "i": 2,
-    "x": 15,
-    "need": -6
-   }
-  },
-  {
-   "caption": "Is -6 in `seen`? No.",
-   "line": 5
-  },
-  {
-   "caption": "Remember **15 → 2** in the map, so a later number can find it in O(1).",
-   "line": 7,
-   "seen": {
-    "type": "map",
-    "name": "seen",
-    "entries": [
-     [
-      11,
-      0
-     ],
-     [
-      2,
-      1
-     ],
-     [
-      15,
-      2
-     ]
-    ],
-    "highlight": [
-     15
-    ]
-   },
-   "nums": {
-    "type": "array",
-    "values": [
-     11,
-     2,
-     15,
-     7,
-     3
-    ],
-    "pointers": {
-     "i": 2
-    },
-    "states": {
-     "0-2": "done"
-    }
-   }
-  },
-  {
-   "caption": "i = 3: pick **7**.",
-   "line": 3,
-   "nums": {
-    "type": "array",
-    "values": [
-     11,
-     2,
-     15,
-     7,
-     3
-    ],
-    "pointers": {
-     "i": 3
-    },
-    "states": {
-     "3": "active"
-    }
-   },
-   "vars": {
-    "target": 9,
-    "i": 3,
-    "x": 7
-   }
-  },
-  {
-   "caption": "Its partner must be `9 - 7` = **2**.",
-   "line": 4,
-   "vars": {
-    "target": 9,
-    "i": 3,
-    "x": 7,
-    "need": 2
-   }
-  },
-  {
-   "caption": "Is 2 in `seen`? **Yes!** We saw it at index 1. One lookup, no second loop.",
-   "line": 5,
-   "seen": {
-    "type": "map",
-    "name": "seen",
-    "entries": [
-     [
-      11,
-      0
-     ],
-     [
-      2,
-      1
-     ],
-     [
-      15,
-      2
-     ]
-    ],
-    "highlight": [
-     2
-    ]
-   },
-   "nums": {
-    "type": "array",
-    "values": [
-     11,
-     2,
-     15,
-     7,
-     3
-    ],
-    "pointers": {
-     "i": 3
-    },
-    "states": {
-     "3": "active",
-     "1": "compare"
-    },
-    "links": [
-     [
-      3,
-      1,
-      "7 + 2 = 9"
-     ]
-    ]
-   },
-   "phase": "Found"
-  },
-  {
-   "caption": "Return **[1, 3]**: 2 + 7 = 9.",
-   "line": 6,
-   "nums": {
-    "type": "array",
-    "values": [
-     11,
-     2,
-     15,
-     7,
-     3
-    ],
-    "states": {
-     "1,3": "found"
-    }
-   },
-   "result": [
-    1,
-    3
+   "name": "Brute force",
+   "idea": "Check **every pair** of numbers. Two loops: pick the first number, then try every number after it.",
+   "time": "O(n^2)",
+   "space": "O(1)",
+   "opsLabel": "pair checks",
+   "pros": [
+    "Easiest to think of and write",
+    "No extra memory"
    ],
-   "phase": "Answer"
+   "cons": [
+    "Two nested loops: slow when n is large",
+    "Re-checks the same numbers again and again"
+   ],
+   "code": {
+    "python": [
+     "def twoSum(nums, target):",
+     "    for i in range(len(nums)):",
+     "        for j in range(i + 1, len(nums)):",
+     "            if nums[i] + nums[j] == target:",
+     "                return [i, j]"
+    ],
+    "cpp": [
+     "vector<int> twoSum(vector<int>& nums, int target) {",
+     "    for (int i = 0; i < nums.size(); i++) {",
+     "        for (int j = i + 1; j < nums.size(); j++) {",
+     "            if (nums[i] + nums[j] == target) {",
+     "                return {i, j};",
+     "            }",
+     "        }",
+     "    }",
+     "    return {};",
+     "}"
+    ],
+    "java": [
+     "public int[] twoSum(int[] nums, int target) {",
+     "    for (int i = 0; i < nums.length; i++) {",
+     "        for (int j = i + 1; j < nums.length; j++) {",
+     "            if (nums[i] + nums[j] == target) {",
+     "                return new int[]{i, j};",
+     "            }",
+     "        }",
+     "    }",
+     "    return new int[]{};",
+     "}"
+    ]
+   },
+   "frames": [
+    {
+     "caption": "Simplest idea: **try every pair** (i, j) and check if they add up to 9.",
+     "line": {
+      "python": 2,
+      "cpp": 2,
+      "java": 2
+     },
+     "phase": "Idea",
+     "ops": 0,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ]
+     },
+     "vars": {
+      "target": 9
+     },
+     "why": "Every pair is checked once, so the answer can never be missed. That's why brute force is always a safe first idea.",
+     "quiz": {
+      "q": "With 5 numbers, how many different pairs (i < j) are there?",
+      "options": [
+       "5",
+       "10",
+       "25"
+      ],
+      "answer": 1,
+      "explain": "5 × 4 / 2 = 10. For n numbers it's about n²/2 pairs, which is why this is O(n²)."
+     }
+    },
+    {
+     "caption": "i = 0, j = 1: 11 + 2 = 13. Not 9, move j.",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "ops": 1,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 0,
+       "j": 1
+      },
+      "states": {
+       "0": "active",
+       "1": "compare"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 0,
+      "j": 1,
+      "sum": 13
+     }
+    },
+    {
+     "caption": "i = 0, j = 2: 11 + 15 = 26. Not 9, move j.",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "ops": 2,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 0,
+       "j": 2
+      },
+      "states": {
+       "0": "active",
+       "2": "compare"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 0,
+      "j": 2,
+      "sum": 26
+     }
+    },
+    {
+     "caption": "i = 0, j = 3: 11 + 7 = 18. Not 9, move j.",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "ops": 3,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 0,
+       "j": 3
+      },
+      "states": {
+       "0": "active",
+       "3": "compare"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 0,
+      "j": 3,
+      "sum": 18
+     }
+    },
+    {
+     "caption": "i = 0, j = 4: 11 + 3 = 14. Not 9, move j.",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "ops": 4,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 0,
+       "j": 4
+      },
+      "states": {
+       "0": "active",
+       "4": "compare"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 0,
+      "j": 4,
+      "sum": 14
+     }
+    },
+    {
+     "caption": "i = 1, j = 2: 2 + 15 = 17. Not 9, move j.",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "ops": 5,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 1,
+       "j": 2
+      },
+      "states": {
+       "1": "active",
+       "2": "compare",
+       "0-0": "done"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 1,
+      "j": 2,
+      "sum": 17
+     }
+    },
+    {
+     "caption": "2 + 7 = **9**. Found the pair!",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "phase": "Found",
+     "ops": 6,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 1,
+       "j": 3
+      },
+      "states": {
+       "1,3": "found"
+      },
+      "links": [
+       [
+        1,
+        3,
+        "2 + 7 = 9"
+       ]
+      ]
+     },
+     "vars": {
+      "target": 9,
+      "i": 1,
+      "j": 3,
+      "sum": 9
+     }
+    },
+    {
+     "caption": "Return **[1, 3]**. It took 6 pair checks; with 10,000 numbers it could take about 50 million.",
+     "line": {
+      "python": 5,
+      "cpp": 5,
+      "java": 5
+     },
+     "result": [
+      1,
+      3
+     ],
+     "vars": {
+      "target": 9,
+      "i": 1,
+      "j": 3,
+      "sum": 9
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hash map",
+   "best": true,
+   "idea": "Walk through once. For each number x, look up `target - x` in a **hash map** of the numbers seen so far.",
+   "time": "O(n)",
+   "space": "O(n)",
+   "opsLabel": "numbers checked",
+   "pros": [
+    "One pass over the array",
+    "Each lookup is about one step, O(1)"
+   ],
+   "cons": [
+    "Uses extra memory for the map",
+    "Slightly more code than brute force"
+   ],
+   "code": {
+    "python": [
+     "def twoSum(nums, target):",
+     "    seen = {}  # value -> index",
+     "    for i, x in enumerate(nums):",
+     "        need = target - x",
+     "        if need in seen:",
+     "            return [seen[need], i]",
+     "        seen[x] = i"
+    ],
+    "cpp": [
+     "vector<int> twoSum(vector<int>& nums, int target) {",
+     "    unordered_map<int, int> seen;  // value -> index",
+     "    for (int i = 0; i < nums.size(); i++) {",
+     "        int need = target - nums[i];",
+     "        if (seen.count(need)) {",
+     "            return {seen[need], i};",
+     "        }",
+     "        seen[nums[i]] = i;",
+     "    }",
+     "    return {};",
+     "}"
+    ],
+    "java": [
+     "public int[] twoSum(int[] nums, int target) {",
+     "    Map<Integer, Integer> seen = new HashMap<>();  // value -> index",
+     "    for (int i = 0; i < nums.length; i++) {",
+     "        int need = target - nums[i];",
+     "        if (seen.containsKey(need)) {",
+     "            return new int[]{seen.get(need), i};",
+     "        }",
+     "        seen.put(nums[i], i);",
+     "    }",
+     "    return new int[]{};",
+     "}"
+    ]
+   },
+   "frames": [
+    {
+     "caption": "Better idea: for each number, its partner is `target - x`. Keep every number we've seen in a **hash map** so we can find the partner instantly.",
+     "line": {
+      "python": 2,
+      "cpp": 2,
+      "java": 2
+     },
+     "phase": "Idea",
+     "ops": 0,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ]
+     },
+     "seen": {
+      "type": "map",
+      "name": "seen",
+      "entries": []
+     },
+     "vars": {
+      "target": 9
+     },
+     "why": "Brute force searches for the partner again and again. A hash map remembers what we've already seen, and checking it takes about one step."
+    },
+    {
+     "caption": "i = 0: x = 11, so we need `9 - 11` = **-2**.",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "ops": 1,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 0
+      },
+      "states": {
+       "0": "active"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 0,
+      "x": 11,
+      "need": -2
+     }
+    },
+    {
+     "caption": "-2 isn't in the map yet. Remember **11 → 0** so a later number can find it.",
+     "line": {
+      "python": 7,
+      "cpp": 8,
+      "java": 8
+     },
+     "ops": 1,
+     "seen": {
+      "type": "map",
+      "name": "seen",
+      "entries": [
+       [
+        11,
+        0
+       ]
+      ],
+      "highlight": [
+       11
+      ]
+     },
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 0
+      },
+      "states": {
+       "0-0": "done"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 0,
+      "x": 11,
+      "need": -2
+     }
+    },
+    {
+     "caption": "i = 1: x = 2, so we need `9 - 2` = **7**.",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "ops": 2,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 1
+      },
+      "states": {
+       "1": "active",
+       "0-0": "done"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 1,
+      "x": 2,
+      "need": 7
+     }
+    },
+    {
+     "caption": "7 isn't in the map yet. Remember **2 → 1** so a later number can find it.",
+     "line": {
+      "python": 7,
+      "cpp": 8,
+      "java": 8
+     },
+     "ops": 2,
+     "seen": {
+      "type": "map",
+      "name": "seen",
+      "entries": [
+       [
+        11,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "highlight": [
+       2
+      ]
+     },
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 1
+      },
+      "states": {
+       "0-1": "done"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 1,
+      "x": 2,
+      "need": 7
+     }
+    },
+    {
+     "caption": "i = 2: x = 15, so we need `9 - 15` = **-6**.",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "ops": 3,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 2
+      },
+      "states": {
+       "2": "active",
+       "0-1": "done"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 2,
+      "x": 15,
+      "need": -6
+     }
+    },
+    {
+     "caption": "-6 isn't in the map yet. Remember **15 → 2** so a later number can find it.",
+     "line": {
+      "python": 7,
+      "cpp": 8,
+      "java": 8
+     },
+     "ops": 3,
+     "seen": {
+      "type": "map",
+      "name": "seen",
+      "entries": [
+       [
+        11,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        15,
+        2
+       ]
+      ],
+      "highlight": [
+       15
+      ]
+     },
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 2
+      },
+      "states": {
+       "0-2": "done"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 2,
+      "x": 15,
+      "need": -6
+     }
+    },
+    {
+     "caption": "i = 3: x = 7. Which number would complete the pair?",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "ops": 4,
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 3
+      },
+      "states": {
+       "3": "active",
+       "0-2": "done"
+      }
+     },
+     "vars": {
+      "target": 9,
+      "i": 3,
+      "x": 7
+     },
+     "quiz": {
+      "q": "x = 7 and target = 9. What do we look up in `seen`?",
+      "options": [
+       "7",
+       "2",
+       "9"
+      ],
+      "answer": 1,
+      "explain": "need = 9 − 7 = 2. If 2 was seen before, those two numbers add up to 9."
+     }
+    },
+    {
+     "caption": "Is 2 in `seen`? **Yes**, at index 1. One lookup, no second loop.",
+     "line": {
+      "python": 5,
+      "cpp": 5,
+      "java": 5
+     },
+     "phase": "Found",
+     "ops": 4,
+     "seen": {
+      "type": "map",
+      "name": "seen",
+      "entries": [
+       [
+        11,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        15,
+        2
+       ]
+      ],
+      "highlight": [
+       2
+      ]
+     },
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "i": 3
+      },
+      "states": {
+       "3": "active",
+       "1": "compare"
+      },
+      "links": [
+       [
+        3,
+        1,
+        "7 + 2 = 9"
+       ]
+      ]
+     },
+     "vars": {
+      "target": 9,
+      "i": 3,
+      "x": 7,
+      "need": 2
+     }
+    },
+    {
+     "caption": "Return **[1, 3]**. Only 4 steps: each number was looked at once.",
+     "line": {
+      "python": 6,
+      "cpp": 6,
+      "java": 6
+     },
+     "result": [
+      1,
+      3
+     ],
+     "nums": {
+      "type": "array",
+      "name": "nums",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "states": {
+       "1,3": "found"
+      },
+      "links": [
+       [
+        3,
+        1,
+        "7 + 2 = 9"
+       ]
+      ]
+     }
+    }
+   ]
   }
  ]
 }

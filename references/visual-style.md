@@ -15,3 +15,17 @@ yourself, in this style, so it looks the same everywhere:
   Space work too.
 - Animate changes with short CSS transitions (0.3 to 0.5 s). One change per step. Use the problem's own example,
   with every value true. 8 to 25 steps.
+
+## Approaches, languages and beginner aids
+
+Match the player's v2 layout when you build an artifact by hand:
+
+- A "The problem" card (your own words + the example and answer).
+- One tab per approach (brute force → best, the best marked ★ Recommended) and a **Compare** tab: a card per
+  approach (idea, Time and Space chips coloured green/yellow/red, ✓ pros, ✗ cons), a log-scale line chart of
+  work vs n with a dashed "≈ 1 second (10⁸ steps)" line, and a table of each approach at the problem's max n
+  with a verdict chip: Fast ✓ (≤ 10⁷), Borderline ⚠ (≤ 10⁹), Too slow ✗.
+- A code card with Python / C++ / Java tabs and a Copy button; the highlighted line follows the step in every
+  language.
+- Under the caption: an optional "Why?" toggle and a "Quick check" quiz with option buttons that turn green or
+  red and show a one-line explanation. A small colour key (Current, Comparing, Done, Answer) under the panels.

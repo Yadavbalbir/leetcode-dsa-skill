@@ -7,6 +7,11 @@ Send a LeetCode question number to your AI and learn it like you have a patient 
 - it builds the code **with you, line by line**, never dumping the whole solution;
 - it shows **an animation of what happens under the hood**: pointers moving, the hash map filling up, BFS
   spreading across a grid, water filling between bars.
+- it **compares approaches**: brute force vs better vs best, with time, memory, pros and cons, a chart of how the
+  work grows, and whether each one is fast enough for the problem's real limits;
+- it teaches in **Python, C++ or Java** (switch the code tab any time);
+- it's made for beginners: plain-language problem cards, terms like O(n) explained on hover, "Why?" notes and
+  quick quiz questions inside the animation.
 
 ![Trapping Rain Water animation](docs/lc-42.png)
 
@@ -54,9 +59,9 @@ otherwise as text diagrams.
 | `references/` | The trace format and the visual style. |
 | `examples/` | Ready animations: [1 Two Sum](examples/lc-1-two-sum.html), [42 Trapping Rain Water](examples/lc-42-trapping-rain-water.html), [200 Number of Islands](examples/lc-200-number-of-islands.html). Download one and open it in a browser. |
 
-| Two Sum | Number of Islands |
+| Compare approaches | Code in Python, C++ or Java |
 |---|---|
-| ![Two Sum](docs/lc-1.png) | ![Number of Islands](docs/lc-200.png) |
+| ![Compare approaches](docs/compare.png) | ![C++ code tab](docs/lc-42-cpp.png) |
 
 ## If the user asks you to install this skill
 

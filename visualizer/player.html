@@ -48,8 +48,8 @@ h1{margin:0 6px 0 2px;font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-sp
 .caption .tx{font-size:clamp(17px,1.6vw,20px);line-height:1.5;font-weight:500}
 .caption .tx.in{animation:capin .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes capin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.caption mark{background:linear-gradient(transparent 52%,var(--yellow) 52%);color:inherit;font-weight:700;padding:0 2px;border-radius:2px}
-[data-theme=midnight] .caption mark{background:linear-gradient(transparent 52%,rgba(255,207,63,.45) 52%)}
+mark{background:linear-gradient(transparent 52%,var(--yellow) 52%);color:inherit;font-weight:700;padding:0 2px;border-radius:2px}
+[data-theme=midnight] mark{background:linear-gradient(transparent 52%,rgba(255,207,63,.45) 52%)}
 .caption code{font:500 .9em "JetBrains Mono",monospace;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 .caption.has-phase{padding-top:34px}.phase{position:absolute;right:16px;top:-1px;font:700 10px "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:5px 10px;border-radius:0 0 10px 10px}
 .arr{position:relative;padding-top:54px;padding-bottom:4px;overflow-x:auto;overflow-y:visible}
@@ -158,20 +158,127 @@ svg.gr text{font-family:"JetBrains Mono",monospace;font-weight:700;text-anchor:m
 .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.9}}
 .code .body,.code .body *,.box,.gc,.kv *,.stk *,.vars *,.input,.bval,.idx,.caption code,svg text{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+
+/* ---- v2: approaches, compare, languages, beginner aids ---- */
+.summary{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:14px 0 16px;box-shadow:var(--shadow)}
+.summary .lab{flex:0 0 auto;font:700 11px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;background:var(--yellow);color:#3d2e00;border-radius:999px;padding:5px 10px;margin-top:2px}
+.summary .st{font-size:16px;line-height:1.5}
+.summary .si{margin-top:4px;font:500 13.5px "JetBrains Mono",monospace;color:var(--muted)}
+.summary .si b{color:var(--ink);font-weight:500}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:9px 14px;font:600 14px "Space Grotesk";cursor:pointer;display:flex;gap:8px;align-items:center;transition:background .2s,color .2s,border-color .2s;box-shadow:var(--shadow)}
+.tab small{font:600 12px "JetBrains Mono",monospace;color:var(--muted)}
+.tab .k{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font:700 12px "JetBrains Mono"}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tab.on small{color:inherit;opacity:.75}.tab.on .k{background:transparent;border-color:rgba(255,255,255,.3)}
+.tab .star{color:#e8a100;font-size:13px}
+.tab.cmp{border-style:dashed}
+.apphead{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:4px 0 14px}
+.apphead h2{margin:0;font-size:20px;letter-spacing:-.01em}
+.apphead .idea{flex:1 1 100%;font-size:16px;line-height:1.5;color:var(--ink);opacity:.88}
+.cx{border-radius:999px;padding:5px 11px;font:700 12.5px "JetBrains Mono",monospace;border:1.5px solid}
+.cx.plain{background:var(--card);border-color:var(--line);color:var(--ink)}
+.cx span{font-family:"Space Grotesk";font-weight:600;opacity:.75;margin-right:6px}
+.cx.good{background:var(--greenSoft);border-color:var(--green);color:var(--green)}
+.cx.mid{background:#fff3d6;border-color:#e8a100;color:#a86f00}
+.cx.bad{background:var(--redSoft);border-color:var(--red);color:var(--red)}
+[data-theme=midnight] .cx.mid{background:#3a2c06}
+.bestb{background:var(--green);color:#fff;font:700 11px "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.caption .cbody{flex:1;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--muted);font-weight:600;padding:0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border-radius:4px;border:1.5px solid transparent}
+.why{margin-top:10px}
+.why summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:700 11.5px "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:var(--blueSoft);border-radius:999px;padding:5px 11px;list-style:none;user-select:none}
+.why summary::-webkit-details-marker{display:none}
+.why summary::before{content:"?";width:15px;height:15px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:10px}
+.why p{margin:8px 0 0;font-size:15.5px;color:var(--ink);opacity:.8;line-height:1.55}
+.quiz{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:12px}
+.quiz .ql{font:700 11px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:#a86f00;margin-bottom:4px}
+.quiz .q{font-weight:700;font-size:16.5px;margin-bottom:10px;line-height:1.45}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .opts button{border:1.5px solid var(--cellEdge);background:var(--card2);color:var(--ink);border-radius:12px;padding:8px 14px;font:600 15px "Space Grotesk";cursor:pointer;transition:transform .15s,background .2s}
+.quiz .opts button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--blue)}
+.quiz .opts button:disabled{cursor:default}
+.quiz .opts button.right{background:var(--greenSoft);border-color:var(--green);color:var(--green)}
+.quiz .opts button.wrong{background:var(--redSoft);border-color:var(--red);color:var(--red)}
+.quiz .fb{margin-top:10px;font-size:15px;line-height:1.5}
+.quiz .fb b{margin-right:6px}
+.quiz.nudge{animation:shake .45s}
+.term{border-bottom:2px dotted var(--blue2);cursor:help}
+.tip{position:fixed;z-index:60;max-width:270px;background:var(--ink);color:var(--bg);font:500 13.5px/1.45 "Space Grotesk";padding:10px 12px;border-radius:12px;box-shadow:var(--shadowLg);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;margin-bottom:3px;color:var(--yellow)}
+.code .langs{display:flex;gap:3px;margin-left:12px}
+.code .langs button{border:0;background:transparent;color:#7c86ab;font:600 12px "JetBrains Mono",monospace;padding:5px 10px;border-radius:8px;cursor:pointer}
+.code .langs button.on{background:#232e55;color:#fff}
+.code .langs button:disabled{opacity:.3;cursor:not-allowed}
+.code .copy{margin-left:auto;border:1px solid #2a345a;background:transparent;color:#9aa3c7;font:600 12px "Space Grotesk";padding:5px 10px;border-radius:8px;cursor:pointer}
+.code .copy:hover{color:#fff;border-color:#4b5891}
+.nocode{padding:10px 18px;color:#7c86ab;font-family:"Space Grotesk";font-size:14px}
+.work{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.work .num{font:700 30px "JetBrains Mono",monospace;line-height:1}
+.work .lbl{color:var(--muted);font-size:14px}
+.meter{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--blue));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#cmpView{display:flex;flex-direction:column;gap:18px}
+.cmp-lead{font-size:17px;line-height:1.55;max-width:900px}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.acard{position:relative;display:flex;flex-direction:column;gap:12px}
+.acard.best{border:2px solid var(--green);box-shadow:0 0 0 5px var(--greenSoft),var(--shadow)}
+.acard .badge{position:absolute;top:-12px;right:16px}
+.acard .an{font:700 12px "JetBrains Mono",monospace;color:var(--muted)}
+.acard h4{margin:-6px 0 0;font-size:21px;letter-spacing:-.01em}
+.acard .idea{font-size:15px;line-height:1.5;opacity:.85}
+.cx-row{display:flex;gap:8px;flex-wrap:wrap}
+.pc{margin:0;padding:0;list-style:none;font-size:14.5px;display:flex;flex-direction:column;gap:5px;line-height:1.4}
+.pc li{display:flex;gap:8px}
+.pc li::before{content:"✓";color:var(--green);font-weight:700;flex:0 0 auto}
+.pc.cons li::before{content:"✗";color:var(--red)}
+.acard .ex{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.acard .ex b{color:var(--ink);font-family:"JetBrains Mono"}
+.acard .watch{margin-top:auto;align-self:flex-start;border:0;background:var(--blue);color:#fff;font:700 14px "Space Grotesk";padding:9px 15px;border-radius:12px;cursor:pointer;box-shadow:0 6px 16px rgba(47,91,255,.3)}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart svg text{font-family:"JetBrains Mono",monospace;font-size:13px;fill:var(--muted)}
+.chart svg .ax{stroke:var(--line);stroke-width:1}
+.chart svg .budget{stroke:var(--red);stroke-dasharray:6 5;stroke-width:1.5}
+.chart svg .lim{stroke:var(--ink);stroke-dasharray:3 4;stroke-width:1.2;opacity:.5}
+.chart svg polyline{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:drawline 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes drawline{to{stroke-dashoffset:0}}
+.chart .keys{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13.5px;font-weight:600}
+.chart .keys span{display:inline-flex;align-items:center;gap:7px}
+.chart .keys i{width:18px;height:4px;border-radius:3px}
+.vt{width:100%;border-collapse:collapse;font-size:14.5px}
+.vt th{text-align:left;font:700 11px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 10px 10px 0}
+.vt td{padding:10px 10px 10px 0;border-top:1px solid var(--line);vertical-align:middle}
+.vt .bar{height:10px;border-radius:6px;min-width:4px}
+.vt .val{font:600 13px "JetBrains Mono",monospace;margin-top:5px}
+.verd{display:inline-block;border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.verd.ok{background:var(--greenSoft);color:var(--green)}.verd.meh{background:#fff3d6;color:#a86f00}.verd.no{background:var(--redSoft);color:var(--red)}
+[data-theme=midnight] .verd.meh{background:#3a2c06}
+.note{font-size:13.5px;color:var(--muted);line-height:1.55}
+@media (max-width:560px){.vt{font-size:13px}.vt .hide-s{display:none}.summary{flex-direction:column;gap:8px}.apphead h2{font-size:18px}}
+.gc.s-active,.gc.s-found{transform:scale(1.06)}
 </style></head>
 <body>
 <div class="wrap">
   <header id="hdr"></header>
-  <div class="input" id="inp"></div>
-  <div class="rail" id="rail"></div>
-  <div class="main">
-    <div class="stage" id="stage">
-      <div class="caption" id="caption"><div class="no" id="no"></div><div class="tx" id="cap"></div></div>
+  <div class="summary" id="summary"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <section id="appView">
+    <div class="apphead" id="apphead"></div>
+    <div class="rail" id="rail"></div>
+    <div class="main">
+      <div class="stage" id="stage">
+        <div class="caption" id="caption"><div class="no" id="no"></div><div class="cbody"><div class="tx" id="cap"></div><div id="extra"></div></div></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="side" id="side"></div>
     </div>
-    <div class="side" id="side"></div>
-  </div>
+  </section>
+  <section id="cmpView" hidden></section>
 </div>
-<div class="dock">
+<div class="dock" id="dock">
   <button id="prev" title="Previous (←)">←</button>
   <button id="play" class="play" title="Play / pause (Space)">▶ Play</button>
   <button id="next" title="Next (→)">→</button>
@@ -179,87 +286,210 @@ svg.gr text{font-family:"JetBrains Mono",monospace;font-weight:700;text-anchor:m
   <button id="speed" class="opt" title="Speed">1×</button>
   <button id="theme" class="opt" title="Light / dark (T)">◐</button>
 </div>
+<div class="tip" id="tip"></div>
 <script id="trace" type="application/json">/*__TRACE__*/</script>
 <script>
 // Built-in demo, shown when this file is opened without a trace (scripts/make_visual.py inlines one).
-const DEMO = {"number":1,"title":"Two Sum (demo)","difficulty":"Easy","tags":["Hash map","O(n)"],"input":"nums = [2, 7, 11, 15], target = 9",
- "code":{"lang":"python","lines":["def twoSum(nums, target):","    seen = {}  # value -> index","    for i, x in enumerate(nums):","        need = target - x","        if need in seen:","            return [seen[need], i]","        seen[x] = i"]},
- "frames":[{"caption":"Demo trace. Make your own with `python3 scripts/make_visual.py trace.json`. Start with an **empty** map.","line":2,"nums":{"type":"array","name":"nums","values":[2,7,11,15]},"seen":{"type":"map","name":"seen","entries":[]},"vars":{"target":9}},
- {"caption":"i = 0: x = 2, so we need **7**. Not seen yet.","line":5,"nums":{"type":"array","values":[2,7,11,15],"pointers":{"i":0},"states":{"0":"active"}},"vars":{"target":9,"i":0,"need":7}},
- {"caption":"Remember **2 → 0**.","line":7,"seen":{"type":"map","name":"seen","entries":[[2,0]],"highlight":[2]},"nums":{"type":"array","values":[2,7,11,15],"pointers":{"i":0},"states":{"0":"done"}}},
- {"caption":"i = 1: x = 7, we need **2**. It's in the map!","line":5,"nums":{"type":"array","values":[2,7,11,15],"pointers":{"i":1},"states":{"1":"active","0":"compare"},"links":[[1,0,"7 + 2 = 9"]]},"seen":{"type":"map","name":"seen","entries":[[2,0]],"highlight":[2]},"vars":{"target":9,"i":1,"need":2}},
- {"caption":"Return **[0, 1]**.","line":6,"nums":{"type":"array","values":[2,7,11,15],"states":{"0,1":"found"}},"result":[0,1]}]};
+const DEMO = {"number":1,"title":"Two Sum (demo)","difficulty":"Easy","tags":["Hash map"],"input":"nums = [2, 7, 11, 15], target = 9",
+ "summary":"This is the player's built-in demo. Find two positions whose numbers add up to the target.",
+ "approaches":[
+  {"name":"Brute force","idea":"Try every pair.","time":"O(n^2)","space":"O(1)","pros":["Easy to write"],"cons":["Slow for big inputs"],
+   "code":{"python":["def twoSum(nums, target):","    for i in range(len(nums)):","        for j in range(i + 1, len(nums)):","            if nums[i] + nums[j] == target:","                return [i, j]"]},
+   "frames":[{"caption":"Check the first pair: 2 + 7.","line":4,"ops":1,"nums":{"type":"array","name":"nums","values":[2,7,11,15],"pointers":{"i":0,"j":1},"states":{"0":"active","1":"compare"}}},
+             {"caption":"2 + 7 = **9**. Found it!","line":5,"nums":{"type":"array","values":[2,7,11,15],"states":{"0,1":"found"},"links":[[0,1,"2 + 7 = 9"]]},"result":[0,1]}]},
+  {"name":"Hash map","best":true,"idea":"Remember each number you've seen in a hash map, then look up the partner in O(1).","time":"O(n)","space":"O(n)","pros":["One pass"],"cons":["Extra memory"],
+   "code":{"python":["def twoSum(nums, target):","    seen = {}  # value -> index","    for i, x in enumerate(nums):","        need = target - x","        if need in seen:","            return [seen[need], i]","        seen[x] = i"]},
+   "frames":[{"caption":"Start with an **empty** map.","line":2,"nums":{"type":"array","name":"nums","values":[2,7,11,15]},"seen":{"type":"map","name":"seen","entries":[]},"vars":{"target":9}},
+             {"caption":"x = 2, need 7: not seen. Remember **2 → 0**.","line":7,"ops":1,"nums":{"type":"array","values":[2,7,11,15],"pointers":{"i":0},"states":{"0":"active"}},"seen":{"type":"map","name":"seen","entries":[[2,0]],"highlight":[2]}},
+             {"caption":"x = 7, need **2**: it's in the map!","line":6,"ops":2,"nums":{"type":"array","values":[2,7,11,15],"states":{"0,1":"found"},"links":[[1,0,"7 + 2 = 9"]]},"result":[0,1]}]}]};
 let T; try { T = JSON.parse(document.getElementById("trace").textContent); } catch { T = DEMO; }
 
+// ---------- small helpers ----------
 const $ = (s, el = document) => el.querySelector(s);
-const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null) e.textContent = txt; return e; };
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 const fmt = (v) => typeof v === "string" ? v : JSON.stringify(v);
 const md = (s) => esc(s || "").replace(/\*\*(.+?)\*\*/g, "<mark>$1</mark>").replace(/`(.+?)`/g, "<code>$1</code>");
 const NS = "http://www.w3.org/2000/svg", S = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
-
 const qs = new URLSearchParams(location.search);
-document.documentElement.dataset.theme = qs.get("theme") || T.theme || "paper";
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const small = () => innerWidth < 560;
 
-// header
+// ---------- normalise the trace (v1 single solution or v2 approaches) ----------
+const NL = (k) => { k = String(k || "").toLowerCase(); return ({ "c++": "cpp", cplusplus: "cpp", py: "python", python3: "python", js: "javascript", ts: "typescript", "c#": "csharp" })[k] || k; };
+const LNAME = { python: "Python", cpp: "C++", java: "Java", javascript: "JavaScript", typescript: "TypeScript", go: "Go", c: "C", csharp: "C#", kotlin: "Kotlin", swift: "Swift", rust: "Rust" };
+const lname = (k) => LNAME[k] || k;
+function normCode(c) {
+  if (!c) return {};
+  if (Array.isArray(c.lines)) return { [NL(c.lang || "python")]: c.lines };
+  const out = {}; for (const [k, v] of Object.entries(c)) if (Array.isArray(v)) out[NL(k)] = v; return out;
+}
+function build(raw) { const out = []; let acc = {}; for (const f of raw || []) { acc = { ...acc, ...f }; for (const k of ["caption", "line", "phase", "quiz", "why"]) if (!(k in f)) delete acc[k]; out.push(acc); } return out; }
+const RAW = Array.isArray(T.approaches) && T.approaches.length ? T.approaches
+  : [{ name: T.approach || "Solution", idea: T.idea, time: T.time, space: T.space, pros: T.pros, cons: T.cons, code: T.code, frames: T.frames }];
+const APPS = RAW.map((a) => ({ ...a, code: normCode(a.code), frames: build(a.frames) }));
+let BEST = APPS.findIndex((a) => a.best); if (BEST < 0) BEST = APPS.length - 1;
+const ORDER = ["python", "cpp", "java"];
+const LANGS = [...new Set(APPS.flatMap((a) => Object.keys(a.code)))].sort((a, b) => ((ORDER.indexOf(a) + 1) || 99) - ((ORDER.indexOf(b) + 1) || 99));
+let lang = [NL(qs.get("lang")), NL(store.get("lcdsa-lang")), NL(T.lang)].find((l) => LANGS.includes(l)) || LANGS[0];
+const META = ["caption", "line", "vars", "result", "phase", "quiz", "why", "ops"];
+document.documentElement.dataset.theme = qs.get("theme") || store.get("lcdsa-theme") || T.theme || "paper";
+
+// ---------- complexity helpers ----------
+function growth(s) {
+  if (!s) return null;
+  let t = String(s).toLowerCase().replace(/²/g, "^2").replace(/³/g, "^3").replace(/[\s·*×]/g, "").replace(/^o\(/, "").replace(/\)$/, "");
+  t = t.replace(/[mkve]/g, "n").replace(/\(n\+n\)/g, "n").replace(/^n\+n$/, "n");
+  const L = (n) => Math.log2(n);
+  const F = { "1": () => 1, "logn": L, "log(n)": L, "sqrt(n)": Math.sqrt, "√n": Math.sqrt, "n": (n) => n, "nlogn": (n) => n * L(n), "nlog(n)": (n) => n * L(n),
+    "n^2": (n) => n * n, "nn": (n) => n * n, "n^3": (n) => n ** 3, "2^n": (n) => 2 ** Math.min(n, 1100), "n!": (n) => (n > 170 ? Infinity : [...Array(n)].reduce((p, _, i) => p * (i + 1), 1)), "n*2^n": (n) => n * 2 ** Math.min(n, 1100) };
+  return F[t] || null;
+}
+const RANK = (s) => { const f = growth(s); if (!f) return "plain"; const v = f(1e5); return v <= 2e6 ? "good" : v <= 1e10 ? "mid" : "bad"; };
+const pretty = (s) => String(s || "").replace(/\^2/g, "²").replace(/\^3/g, "³");
+function words(v) {
+  if (!isFinite(v) || v >= 1e15) return "astronomically many";
+  if (v < 1000) return String(Math.round(v));
+  for (const [d, w] of [[1e12, "trillion"], [1e9, "billion"], [1e6, "million"], [1e3, "thousand"]]) if (v >= d) { const x = v / d; return (x < 10 ? x.toFixed(1).replace(/\.0$/, "") : Math.round(x)) + " " + w; }
+}
+const LIMIT = Number(T.maxN) > 0 ? Number(T.maxN) : 100000;
+
+// ---------- glossary: dotted terms with a tooltip ----------
+const GLOSS = {
+  "brute force": "Try every possibility. Simple and always correct, but often slow.",
+  "hash map": "A lookup table of key → value. Finding a key takes about one step, O(1).",
+  "hash set": "Like a hash map but only keys: 'have I seen this?' in about one step.",
+  "two pointers": "Two indexes that move through the data (often from both ends) so each element is visited once.",
+  "pointer": "A variable that holds a position (an index) in the array.",
+  "O(1)": "Constant time: the work stays the same however big the input is.",
+  "O(log n)": "Logarithmic: every step cuts the problem in half. Very fast even for huge inputs.",
+  "O(n)": "Linear: work grows with the input. Double the input, double the work.",
+  "O(n log n)": "A bit more than linear. Typical for sorting.",
+  "O(n^2)": "Quadratic: double the input, four times the work. Usually a loop inside a loop.",
+  "O(n²)": "Quadratic: double the input, four times the work. Usually a loop inside a loop.",
+  "time complexity": "How the running time grows as the input gets bigger (Big-O).",
+  "space complexity": "How much extra memory the algorithm needs as the input grows.",
+  "stack": "Last in, first out, like a pile of plates: you add and remove at the top.",
+  "queue": "First in, first out, like a line at a ticket counter.",
+  "BFS": "Breadth-first search: explore neighbours level by level, using a queue.",
+  "DFS": "Depth-first search: go as deep as possible first, then come back (recursion or a stack).",
+  "recursion": "A function that calls itself on a smaller version of the problem.",
+  "sliding window": "A range [l, r] that slides along the array, growing and shrinking, instead of restarting each time.",
+  "prefix": "Prefix max or sum: a value precomputed for everything from the start up to index i.",
+  "binary search": "In sorted data, look at the middle and throw away the half that can't contain the answer.",
+  "dynamic programming": "Save answers to smaller subproblems and reuse them instead of recomputing.",
+  "edge case": "An unusual input (empty, one element, all the same) that often breaks code.",
+  "TLE": "Time Limit Exceeded: the code is correct but too slow for LeetCode's time limit.",
+  ...(T.glossary || {}),
+};
+const GKEYS = Object.keys(GLOSS).sort((a, b) => b.length - a.length);
+const GRE = new RegExp("(^|[^\\w])(" + GKEYS.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![\\w])", "gi");
+const glookup = (t) => { const k = GKEYS.find((k) => k.toLowerCase() === t.toLowerCase()); return k ? [k, GLOSS[k]] : null; };
+function glossify(el) {
+  const used = new Set(), walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walker.nextNode()) if (!walker.currentNode.parentElement.closest(".term,h1,h2,h3,h4,.tab,.bestb,.keys,.vt b")) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const text = node.nodeValue; let last = 0, m, frag = null; GRE.lastIndex = 0;
+    while ((m = GRE.exec(text))) {
+      const term = m[2], key = term.toLowerCase(), start = m.index + m[1].length;
+      if (used.has(key)) continue; used.add(key); frag = frag || document.createDocumentFragment();
+      frag.append(text.slice(last, start)); const s = h("span", "term", term); s.tabIndex = 0; frag.append(s); last = start + term.length;
+    }
+    if (frag) { frag.append(text.slice(last)); node.replaceWith(frag); }
+  }
+}
+const tip = $("#tip");
+function showTip(el) {
+  const g = glookup(el.textContent); if (!g) return; tip.innerHTML = `<b>${esc(g[0])}</b>${esc(g[1])}`; tip.classList.add("on");
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, hh = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+  tip.style.top = (r.top - hh - 10 < 8 ? r.bottom + 10 : r.top - hh - 10) + "px";
+}
+document.addEventListener("pointerover", (e) => { const t = e.target.closest?.(".term"); if (t) showTip(t); });
+document.addEventListener("pointerout", (e) => { if (e.target.closest?.(".term")) tip.classList.remove("on"); });
+document.addEventListener("focusin", (e) => { if (e.target.classList?.contains("term")) showTip(e.target); });
+document.addEventListener("focusout", () => tip.classList.remove("on"));
+addEventListener("scroll", () => tip.classList.remove("on"), { passive: true });
+
+// ---------- header, summary, tabs ----------
 const hdr = $("#hdr");
 if (T.number) hdr.append(h("span", "pill", "LeetCode " + T.number));
 hdr.append(h("h1", "", T.title || "Algorithm"));
 if (T.difficulty) hdr.append(h("span", "chip " + T.difficulty, T.difficulty));
 (T.tags || []).forEach((t, i) => hdr.append(h("span", "chip" + (i === 0 ? " hot" : ""), t)));
-if (T.input) $("#inp").innerHTML = "Input &nbsp;<b>" + esc(T.input) + "</b>"; else $("#inp").remove();
+const sum = $("#summary");
+if (T.summary || T.input) {
+  sum.append(h("span", "lab", "The problem")); const box = h("div");
+  if (T.summary) { const st = h("div", "st"); st.innerHTML = md(T.summary); box.append(st); }
+  if (T.input) { const si = h("div", "si"); si.innerHTML = "Example &nbsp;<b>" + esc(T.input) + "</b>"; box.append(si); }
+  sum.append(box); glossify(sum);
+} else sum.remove();
+const tabs = $("#tabs"), tabEls = [];
+if (APPS.length > 1) {
+  APPS.forEach((a, i) => { const b = h("button", "tab"); b.innerHTML = `<span class="k">${i + 1}</span>${esc(a.name || "Approach " + (i + 1))}${a.time ? ` <small>${esc(pretty(a.time))}</small>` : ""}${i === BEST ? ' <span class="star">★</span>' : ""}`;
+    b.onclick = () => openApproach(i); tabs.append(b); tabEls.push(b); });
+  const c = h("button", "tab cmp"); c.innerHTML = "⚖ Compare approaches"; c.onclick = openCompare; tabs.append(c); tabEls.push(c);
+} else tabs.remove();
 
-// frames: each lists only what changed; caption and line don't carry over
-const frames = []; let acc = {};
-for (const f of T.frames) { acc = { ...acc, ...f }; for (const k of ["caption", "line", "phase"]) if (!(k in f)) delete acc[k]; frames.push(acc); }
-const META = ["caption", "line", "vars", "result", "phase"];
-const order = T.panels || [...new Set(T.frames.flatMap((f) => Object.keys(f)))].filter((k) => !META.includes(k));
-const rail = $("#rail"); frames.forEach((_, i) => { const d = h("i"); d.title = "Step " + (i + 1); d.onclick = () => { play(false); show(i); }; rail.append(d); });
-
-// panels
-const stage = $("#stage"), side = $("#side"), views = {}, caption = $("#caption");
-const TITLES = { map: "Hash map", stack: "Stack", queue: "Queue", grid: "Grid", graph: "Graph", array: "Array", bars: "Heights", list: "List" };
-for (const key of order) {
-  const first = frames.find((f) => f[key])?.[key]; if (!first) continue;
-  const p = h("div", "card"); const t = h("h3", "", first.label || TITLES[first.type] || first.type);
-  if (first.name) t.append(h("b", "", first.name));
-  const body = h("div"); p.append(t, body); stage.insertBefore(p, caption); views[key] = { body, built: false };
-}
-
-// code with syntax colours
-const KW = new Set("def return if elif else for while in not and or is class import from as with try except finally raise pass break continue lambda yield None True False self function const let var new public private static void int long double float bool boolean char string String auto vector unordered_map unordered_set deque List ArrayList HashMap HashSet null true false this struct".split(" "));
-const BI = new Set("len range enumerate max min sum abs sorted print append pop popleft push heappush heappop zip dict list set str float any all".split(" "));
+// ---------- syntax colours ----------
+const KW = new Set(("def return if elif else for while in not and or is class import from as with try except finally raise pass break continue lambda yield None True False self nonlocal global " +
+  "function const let var new public private protected static final void int long short double float bool boolean char byte string String auto vector unordered_map unordered_set map set pair queue " +
+  "priority_queue deque stack List ArrayList LinkedList Map HashMap Set HashSet Queue ArrayDeque Deque PriorityQueue Integer Long Character null nullptr true false this struct using namespace std do switch case default throw throws").split(" "));
+const BI = new Set("len range enumerate max min sum abs sorted print append pop popleft appendleft push push_back pop_back emplace_back front back top empty size length count add get put poll offer peek containsKey contains isEmpty heappush heappop zip dict list str any all Math max_element min_element".split(" "));
 function colour(line) {
-  let out = "", m; const re = /(#.*$|\/\/.*$)|("[^"]*"|'[^']*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|(\s+)|(.)/g;
+  const cm = lang === "python" ? "#.*$" : "\\/\\/.*$", pre = lang === "cpp" ? "|(^\\s*#\\w+)" : "|($^)";
+  const re = new RegExp(`(${cm})|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|(\\b\\d+(?:\\.\\d+)?\\b)|([A-Za-z_]\\w*)${pre}|(\\s+)|(.)`, "g");
+  let out = "", m;
   while ((m = re.exec(line))) {
-    const [tok, cm, st, nu, id] = m;
-    if (cm) out += `<span class="tk-c">${esc(cm)}</span>`; else if (st) out += `<span class="tk-s">${esc(st)}</span>`; else if (nu) out += `<span class="tk-n">${nu}</span>`;
+    const [tok, c, st, nu, id, pp] = m;
+    if (c) out += `<span class="tk-c">${esc(c)}</span>`; else if (st) out += `<span class="tk-s">${esc(st)}</span>`; else if (nu) out += `<span class="tk-n">${nu}</span>`;
+    else if (pp) out += `<span class="tk-k">${esc(pp)}</span>`;
     else if (id) { const call = /^\s*\(/.test(line.slice(re.lastIndex)); out += KW.has(id) ? `<span class="tk-k">${id}</span>` : BI.has(id) ? `<span class="tk-b">${id}</span>` : call ? `<span class="tk-f">${id}</span>` : id; }
     else out += esc(tok);
   }
   return out;
 }
-let codeHl = null; const codeLines = [];
-if (T.code) {
-  const c = h("div", "code"); const top = h("div", "top"); top.append(h("i"), h("i"), h("i"), h("span", "", T.code.lang || "code")); c.append(top);
-  const body = h("div", "body"); codeHl = h("div", "hl"); body.append(codeHl);
-  T.code.lines.forEach((l, i) => { const d = h("div", "ln"); d.innerHTML = `<b>${i + 1}</b><span>${colour(l) || " "}</span>`; body.append(d); codeLines.push(d); });
-  c.append(body); side.append(c);
-}
+
+// ---------- side column (built once) ----------
+const side = $("#side");
+const codeCard = h("div", "code"), codeTop = h("div", "top"); codeTop.append(h("i"), h("i"), h("i"));
+const langBox = h("div", "langs"); codeTop.append(langBox);
+const copyBtn = h("button", "copy", "Copy"); codeTop.append(copyBtn);
+const codeBody = h("div", "body"), codeHl = h("div", "hl"); codeCard.append(codeTop, codeBody);
+const langBtns = {}; LANGS.forEach((l) => { const b = h("button", "", lname(l)); b.onclick = () => setLang(l); langBox.append(b); langBtns[l] = b; });
+if (LANGS.length < 2) langBox.style.display = "none";
+const workP = h("div", "card"); workP.append(h("h3", "", "Work done so far")); const workB = h("div", "work"), meter = h("div", "meter"); meter.append(h("i")); workP.append(workB, meter);
 const varsP = h("div", "card"); varsP.append(h("h3", "", "Variables")); const varsB = h("div", "vars"); varsP.append(varsB);
 const resP = h("div", "card"); resP.append(h("h3", "", "Answer")); const resB = h("div", "answer"); resP.append(resB);
-side.append(varsP, resP, h("div", "brand", "made with leetcode-dsa-skill"));
+side.append(codeCard, workP, varsP, resP, h("div", "brand", "made with leetcode-dsa-skill"));
+if (!LANGS.length) codeCard.style.display = "none";
+let codeLines = [];
+copyBtn.onclick = async () => { const lines = A().code[lang] || []; const text = lines.join("\n");
+  try { await navigator.clipboard.writeText(text); } catch { const ta = h("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  copyBtn.textContent = "Copied ✓"; setTimeout(() => (copyBtn.textContent = "Copy"), 1400); };
+function renderCode() {
+  codeBody.innerHTML = ""; codeBody.append(codeHl); codeLines = [];
+  for (const [l, b] of Object.entries(langBtns)) { b.classList.toggle("on", l === lang); b.disabled = !A().code[l]; }
+  const lines = A().code[lang];
+  if (!lines) { codeBody.append(h("div", "nocode", Object.keys(A().code).length ? `No ${lname(lang)} code for this approach. Pick another language above.` : "No code for this approach.")); copyBtn.style.display = "none"; return; }
+  copyBtn.style.display = "";
+  lines.forEach((l, i) => { const d = h("div", "ln"); d.innerHTML = `<b>${i + 1}</b><span>${colour(l) || " "}</span>`; codeBody.append(d); codeLines.push(d); });
+}
+function setLang(l) { if (!A().code[l]) return; lang = l; store.set("lcdsa-lang", l); renderCode(); if (cur >= 0) highlightLine(frames[cur]); }
+function lineFor(f) { const L = f.line; if (L === undefined || L === null) return null; if (typeof L === "number") return L; for (const [k, v] of Object.entries(L)) if (NL(k) === lang) return v; return null; }
+function highlightLine(f) { const ln = lineFor(f); codeLines.forEach((l, k) => l.classList.toggle("on", ln === k + 1));
+  if (ln && ln <= codeLines.length) { codeHl.style.opacity = 1; codeHl.style.top = ((ln - 1) * 26) + "px"; } else codeHl.style.opacity = 0; }
 
-// helpers
+// ---------- panel renderers ----------
 function states(n, st) { const a = Array(n).fill(""); if (st) for (const [k, v] of Object.entries(st)) for (const part of String(k).split(",")) { if (part.includes("-")) { const [x, y] = part.split("-").map(Number); for (let i = x; i <= y; i++) a[i] = v; } else if (part !== "") a[+part] = v; } return a; }
 function ptrLayer(container, ptrs, items) {
   let layer = container.querySelector(":scope > .ptrs"); if (!layer) { layer = h("div", "ptrs"); container.prepend(layer); }
-  const seen = new Set(), at = {}, base = container.getBoundingClientRect().left - container.scrollLeft;
+  const seen = new Set(), base = container.getBoundingClientRect().left - container.scrollLeft;
   const cx = (i) => { const n = items.length; if (!n) return 0; const el = items[Math.max(0, Math.min(n - 1, i))].getBoundingClientRect(); const step = n > 1 ? items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left : el.width;
     return el.left - base + el.width / 2 + (i < 0 ? -step : i >= n ? step : 0); };
   const names = Object.keys(ptrs || {}), groups = {};
   names.forEach((name) => { const idx = ptrs[name]; if (idx === null || idx === undefined || idx < -1 || idx > items.length) return; (groups[idx] = groups[idx] || []).push(name); });
-  for (const [idx, g] of Object.entries(groups)) { // pointers on the same cell share one tag: "l = r"
+  for (const [idx, g] of Object.entries(groups)) {
     const key = g.join("|"); seen.add(key);
     let el = [...layer.children].find((e) => e.dataset.p === key);
     if (!el) { el = h("div", "ptr c" + (names.indexOf(g[0]) % 4) + (g.length > 1 ? " multi" : "")); el.dataset.p = key; el.append(h("span", "", g.join(" = ")), h("i")); layer.append(el); }
@@ -273,17 +503,15 @@ function drawLinks(v, links) {
   const cells = v.cells, boxes = [...cells.querySelectorAll(".box")], base = cells.getBoundingClientRect().left;
   const cx = (i) => { const r = boxes[i].getBoundingClientRect(); return r.left - base + r.width / 2; };
   const svg = S("svg", { class: "links", width: cells.scrollWidth, height: 90 }); svg.style.left = cells.offsetLeft + "px"; svg.style.top = (cells.offsetTop + cells.offsetHeight + 2) + "px";
-  links.forEach(([a, b, label]) => { const x1 = cx(a), x2 = cx(b), d = Math.min(60, Math.max(30, Math.abs(x2 - x1) * 0.4));
+  links.forEach(([a, b, label]) => { if (boxes[a] === undefined || boxes[b] === undefined) return; const x1 = cx(a), x2 = cx(b), d = Math.min(60, Math.max(30, Math.abs(x2 - x1) * 0.4));
     svg.append(S("path", { d: `M${x1},0 C${x1},${d} ${x2},${d} ${x2},0` })); if (label) { const t = S("text", { x: (x1 + x2) / 2, y: d * 0.75 + 16 }); t.textContent = label; svg.append(t); } });
   v.body.append(svg); v.body.style.paddingBottom = "84px";
 }
-function reconcile(container, items, keyOf, make) { // keep nodes that stay, animate new ones in
+function reconcile(container, items, keyOf, make) {
   const old = new Map([...container.children].filter((e) => e.dataset.k).map((e) => [e.dataset.k, e])); const keep = new Set();
   items.forEach((it, i) => { const k = keyOf(it, i); keep.add(k); let e = old.get(k); if (!e) { e = make(it, i); e.dataset.k = k; e.classList.add("new"); } else e.classList.remove("new"); container.append(e); });
   for (const [k, e] of old) if (!keep.has(k)) e.remove();
 }
-const small = () => innerWidth < 560;
-
 const R = {
   array(v, d) {
     if (!v.built) { v.body.className = "arr"; v.cells = h("div", "cells"); v.body.append(v.cells); v.built = true; }
@@ -294,15 +522,13 @@ const R = {
   },
   bars(v, d) {
     if (!v.built) { v.body.className = "bars"; v.built = true; }
-    const H = 190;
-    const max = Math.max(1, ...d.values.map((x, i) => x + ((d.water || [])[i] || 0)));
+    const H = 190, max = Math.max(1, ...d.values.map((x, i) => x + ((d.water || [])[i] || 0)));
     if (v.n !== d.values.length) { v.body.querySelectorAll(".bcol").forEach((e) => e.remove()); d.values.forEach(() => { const c = h("div", "bcol"); const s = h("div", "bstack"); s.append(h("div", "bar"), h("div", "water")); c.append(s, h("div", "bval")); v.body.append(c); }); v.n = d.values.length; }
     const st = states(d.values.length, d.states);
     [...v.body.querySelectorAll(".bcol")].forEach((c, i) => {
       const bar = c.querySelector(".bar"), w = c.querySelector(".water"), wv = (d.water || [])[i] || 0;
       bar.style.height = Math.max(3, d.values[i] / max * H) + "px"; bar.className = "bar" + (st[i] ? " s-" + st[i] : "");
-      w.style.height = (wv / max * H) + "px";
-      c.querySelector(".bval").innerHTML = d.values[i] + (wv ? ` <b>+${wv}</b>` : "");
+      w.style.height = (wv / max * H) + "px"; c.querySelector(".bval").innerHTML = d.values[i] + (wv ? ` <b>+${wv}</b>` : "");
     });
     ptrLayer(v.body, d.pointers, [...v.body.querySelectorAll(".bar")]);
   },
@@ -353,7 +579,155 @@ const R = {
     }
   },
 };
+function render(v, d) {
+  if (d.type === "array") R.array(v, d); else if (d.type === "bars") R.bars(v, d); else if (d.type === "map") R.map(v, d);
+  else if (d.type === "stack" || d.type === "queue" || d.type === "list") R.seq(v, d, d.type);
+  else if (d.type === "grid") R.grid(v, d); else if (d.type === "graph") R.graph(v, d);
+}
 
+// ---------- approach view ----------
+const stage = $("#stage"), caption = $("#caption"), rail = $("#rail"), legend = $("#legend"), apphead = $("#apphead");
+const TITLES = { map: "Hash map", stack: "Stack", queue: "Queue", grid: "Grid", graph: "Graph", array: "Array", bars: "Heights", list: "List" };
+const LEG = [["active", "Current", "var(--blue)"], ["compare", "Comparing", "var(--yellow)"], ["window", "In range", "var(--blueSoft)"], ["done", "Done", "var(--doneBg)"], ["found", "Answer", "var(--green)"], ["bad", "Rejected", "var(--redSoft)"]];
+let ai = -1, frames = [], views = {}, cur = -1, timer = null, speed = 1, prevVars = {}, finalOps = 0;
+const answered = {};
+const A = () => APPS[Math.max(0, ai)];
+function openApproach(i) {
+  play(false); ai = i; frames = A().frames; $("#appView").hidden = false; $("#cmpView").hidden = true; $("#dock").style.display = "";
+  tabEls.forEach((t, k) => t.classList.toggle("on", k === i));
+  // heading for this approach
+  apphead.innerHTML = ""; const a = A();
+  if (APPS.length > 1 || a.idea || a.time) {
+    apphead.append(h("h2", "", a.name || "Solution"));
+    if (a.time) { const c = h("span", "cx " + RANK(a.time)); c.innerHTML = `<span>Time</span>${esc(pretty(a.time))}`; apphead.append(c); }
+    if (a.space) { const c = h("span", "cx " + RANK(a.space)); c.innerHTML = `<span>Space</span>${esc(pretty(a.space))}`; apphead.append(c); }
+    if (APPS.length > 1 && ai === BEST) apphead.append(h("span", "bestb", "★ Recommended"));
+    if (a.idea) { const d = h("div", "idea"); d.innerHTML = md(a.idea); apphead.append(d); }
+    glossify(apphead);
+  }
+  // panels
+  stage.querySelectorAll(".card.panel").forEach((e) => e.remove()); views = {};
+  const order = a.panels || T.panels || [...new Set(frames.flatMap((f) => Object.keys(f)))].filter((k) => !META.includes(k));
+  for (const key of order) {
+    const first = frames.find((f) => f[key])?.[key]; if (!first) continue;
+    const p = h("div", "card panel"); const t = h("h3", "", first.label || TITLES[first.type] || first.type);
+    if (first.name) t.append(h("b", "", first.name));
+    const body = h("div"); p.append(t, body); stage.insertBefore(p, caption); views[key] = { body, built: false };
+  }
+  // colour key: only the states this approach uses
+  const used = new Set(); frames.forEach((f) => order.forEach((k) => { const d = f[k]; if (!d) return; Object.values(d.states || {}).forEach((s) => used.add(s)); Object.values(d.edgeStates || {}).forEach((s) => used.add(s)); }));
+  legend.innerHTML = ""; LEG.filter(([k]) => used.has(k)).forEach(([, label, col]) => { const s = h("span"); const i = h("i"); i.style.background = col; if (col.includes("Soft") || col.includes("done")) i.style.borderColor = "var(--cellEdge)"; s.append(i, label); legend.append(s); });
+  legend.style.display = used.size ? "" : "none";
+  // rail + code + work meter
+  rail.innerHTML = ""; frames.forEach((_, k) => { const d = h("i"); d.title = "Step " + (k + 1); d.onclick = () => { play(false); show(k); }; rail.append(d); });
+  if (!a.code[lang]) { const l = LANGS.find((x) => a.code[x]); if (l) lang = l; }
+  renderCode();
+  finalOps = Math.max(0, ...frames.map((f) => f.ops || 0)); workP.style.display = finalOps ? "" : "none";
+  cur = -1; prevVars = {}; show(0);
+}
+function show(i) {
+  if (!frames.length) return;
+  const target = Math.max(0, Math.min(frames.length - 1, i)), back = target < cur; cur = target; const f = frames[cur];
+  for (const [key, v] of Object.entries(views)) { const d = f[key]; v.body.parentElement.style.display = d ? "" : "none"; if (d) render(v, d); }
+  highlightLine(f);
+  varsB.innerHTML = ""; const vars = f.vars || {}; varsP.style.display = Object.keys(vars).length ? "" : "none";
+  for (const [k, val] of Object.entries(vars)) { const e = h("div", "v" + (!back && fmt(prevVars[k]) !== fmt(val) ? " ch" : "")); e.append(h("span", "", k), h("b", "", fmt(val))); varsB.append(e); }
+  prevVars = vars;
+  if (finalOps) { workB.innerHTML = ""; workB.append(h("span", "num", f.ops || 0), h("span", "lbl", A().opsLabel || "steps")); meter.firstChild.style.width = ((f.ops || 0) / finalOps * 100) + "%"; }
+  const done = f.result !== undefined; resP.style.display = done ? "" : "none"; resB.innerHTML = "";
+  if (done) { resB.append(h("div", "ok", "✓"), h("div", "big", fmt(f.result))); if (cur === frames.length - 1 && !back && !qs.has("noconfetti")) confetti(); }
+  const tx = $("#cap"); tx.innerHTML = md(f.caption); glossify(tx); tx.classList.remove("in"); void tx.offsetWidth; tx.classList.add("in");
+  renderExtra(f);
+  $("#no").textContent = String(cur + 1).padStart(2, "0");
+  caption.querySelector(".phase")?.remove(); caption.classList.toggle("has-phase", !!f.phase); if (f.phase) caption.append(h("div", "phase", f.phase));
+  [...rail.children].forEach((d, k) => { d.className = k < cur ? "past" : k === cur ? "now" : ""; });
+  $("#step").textContent = (cur + 1) + " / " + frames.length;
+}
+function renderExtra(f) {
+  const ex = $("#extra"); ex.innerHTML = "";
+  if (f.why) { const d = h("details", "why"); d.append(h("summary", "", "Why?")); const p = h("p"); p.innerHTML = md(f.why); glossify(p); d.append(p); ex.append(d); }
+  const q = f.quiz; if (!q || !Array.isArray(q.options)) return;
+  const key = ai + ":" + cur, box = h("div", "quiz"); box.append(h("div", "ql", "Quick check: you try"));
+  const qq = h("div", "q"); qq.innerHTML = md(q.q || q.question || ""); box.append(qq);
+  const opts = h("div", "opts"), fb = h("div", "fb");
+  const reveal = (pick) => {
+    [...opts.children].forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); });
+    fb.innerHTML = (pick === q.answer ? "<b>✓ Correct!</b>" : "<b>Not quite.</b>") + md(q.explain || ""); glossify(fb);
+  };
+  q.options.forEach((o, k) => { const b = h("button", "", fmt(o)); b.onclick = () => { answered[key] = k; reveal(k); }; opts.append(b); });
+  box.append(opts, fb); ex.append(box);
+  if (answered[key] !== undefined) reveal(answered[key]);
+}
+
+// ---------- compare view ----------
+const PAL = ["#f04461", "#ff8a3d", "#2f5bff", "#a855f7", "#0ea5e9"];
+const colourOf = (i) => (i === BEST ? "#12b76a" : PAL[[...APPS.keys()].filter((k) => k !== BEST).indexOf(i) % PAL.length]);
+function openCompare() {
+  play(false); $("#appView").hidden = true; const v = $("#cmpView"); v.hidden = false; $("#dock").style.display = "none";
+  tabEls.forEach((t, k) => t.classList.toggle("on", k === tabEls.length - 1));
+  v.innerHTML = "";
+  const lead = h("div", "cmp-lead"); lead.innerHTML = md(T.compareNote || `Same problem, ${APPS.length} different ideas. Each one trades **speed**, **memory** and **how easy it is to write**. Big-O shows how the work grows when the input gets bigger.`); v.append(lead);
+  // cards
+  const grid = h("div", "cmp-grid");
+  APPS.forEach((a, i) => {
+    const c = h("div", "card acard" + (i === BEST ? " best" : ""));
+    if (i === BEST) { const b = h("span", "bestb badge", "★ Recommended"); c.append(b); }
+    c.append(h("div", "an", "Approach " + (i + 1)), h("h4", "", a.name || "Approach " + (i + 1)));
+    if (a.idea) { const d = h("div", "idea"); d.innerHTML = md(a.idea); c.append(d); }
+    const row = h("div", "cx-row");
+    if (a.time) { const x = h("span", "cx " + RANK(a.time)); x.innerHTML = `<span>Time</span>${esc(pretty(a.time))}`; row.append(x); }
+    if (a.space) { const x = h("span", "cx " + RANK(a.space)); x.innerHTML = `<span>Space</span>${esc(pretty(a.space))}`; row.append(x); }
+    c.append(row);
+    if (a.pros?.length) { const u = h("ul", "pc"); a.pros.forEach((p) => { const li = h("li"); li.innerHTML = md(p); u.append(li); }); c.append(u); }
+    if (a.cons?.length) { const u = h("ul", "pc cons"); a.cons.forEach((p) => { const li = h("li"); li.innerHTML = md(p); u.append(li); }); c.append(u); }
+    const ops = Math.max(0, ...a.frames.map((f) => f.ops || 0));
+    if (ops) { const e = h("div", "ex"); e.innerHTML = `On this example: <b>${ops}</b> ${esc(a.opsLabel || "steps")} of work`; c.append(e); }
+    const w = h("button", "watch", "▶ Watch it run"); w.onclick = () => openApproach(i); c.append(w);
+    grid.append(c);
+  });
+  v.append(grid);
+  // growth chart
+  const plotted = APPS.map((a, i) => ({ a, i, f: growth(a.time) })).filter((x) => x.f);
+  if (plotted.length) {
+    const card = h("div", "card chart"); card.append(h("h3", "", "How the work grows as n gets bigger"));
+    const W = 1000, H = 380, L = 70, Rr = 20, Tp = 20, B = 44, pw = W - L - Rr, ph = H - Tp - B, N = [10, 100, 1e3, 1e4, 1e5, 1e6];
+    const X = (n) => L + (Math.log10(n) - 1) / 5 * pw, Y = (v) => Tp + ph - Math.min(12, Math.max(0, Math.log10(Math.max(1, v)))) / 12 * ph;
+    const svg = S("svg", { viewBox: `0 0 ${W} ${H}` });
+    [0, 3, 6, 9, 12].forEach((e) => { const y = Y(10 ** e); svg.append(S("line", { class: "ax", x1: L, x2: W - Rr, y1: y, y2: y })); const t = S("text", { x: L - 10, y: y + 4, "text-anchor": "end" }); t.textContent = ["1", "1K", "1M", "1B", "1T"][e / 3]; svg.append(t); });
+    N.forEach((n) => { const t = S("text", { x: X(n), y: H - 14, "text-anchor": "middle" }); t.textContent = "n=" + (n >= 1e6 ? "1M" : n >= 1e3 ? n / 1e3 + "K" : n); svg.append(t); });
+    const by = Y(1e8); svg.append(S("line", { class: "budget", x1: L, x2: W - Rr, y1: by, y2: by }));
+    const bt = S("text", { x: L + 6, y: by - 7 }); bt.style.fill = "var(--red)"; bt.textContent = "≈ 1 second of work (rule of thumb)"; svg.append(bt);
+    if (LIMIT >= 10 && LIMIT <= 1e6) { const lx = X(LIMIT); svg.append(S("line", { class: "lim", x1: lx, x2: lx, y1: Tp, y2: Tp + ph })); const lt = S("text", { x: lx + 5, y: Tp + 12 }); lt.style.fill = "var(--ink)"; lt.textContent = "this problem's max n"; svg.append(lt); }
+    const keys = h("div", "keys"), seenCurve = {};
+    plotted.forEach(({ a, i, f }, k) => {
+      const pts = []; for (let e = 1; e <= 6; e += 0.1) { const n = 10 ** e; pts.push(`${X(n).toFixed(1)},${Y(f(n)).toFixed(1)}`); }
+      const pl = S("polyline", { points: pts.join(" ") }); pl.style.stroke = colourOf(i); pl.style.animationDelay = (k * 0.25) + "s";
+      const same = seenCurve[pretty(a.time)]; if (same) { pl.style.strokeDasharray = "8 7"; pl.style.animation = "none"; pl.style.strokeDashoffset = "0"; }
+      seenCurve[pretty(a.time)] = (seenCurve[pretty(a.time)] || 0) + 1; svg.append(pl);
+      const s = h("span"); const ic = h("i"); ic.style.background = colourOf(i); s.append(ic, `${a.name} · ${pretty(a.time)}${same ? " (same curve)" : ""}`); keys.append(s);
+    });
+    card.append(svg, keys); v.append(card);
+    const k = W / Math.max(1, svg.getBoundingClientRect().width); // keep labels ~12px on any screen
+    svg.querySelectorAll("text").forEach((t) => (t.style.fontSize = Math.max(13, 12 * k) + "px"));
+    if (k > 1.8) svg.querySelectorAll("text").forEach((t) => { if (/^n=(100|10K|1M)$/.test(t.textContent)) t.remove(); if (t.textContent.startsWith("≈ 1 second")) t.textContent = "≈ 1 sec"; if (t.textContent === "this problem's max n") t.textContent = "max n"; });
+  }
+  // verdict at the problem's limit
+  const vc = h("div", "card"); vc.append(h("h3", "", `At this problem's largest input (n = ${LIMIT.toLocaleString("en-US")})`));
+  const tb = h("table", "vt"); tb.innerHTML = `<tr><th>Approach</th><th>Work</th><th class="hide-s">Extra memory</th><th>Verdict</th></tr>`;
+  const vals = APPS.map((a) => (growth(a.time) ? growth(a.time)(LIMIT) : null)), maxLog = Math.max(1, ...vals.filter((x) => x).map((x) => Math.log10(Math.max(10, Math.min(x, 1e15)))));
+  APPS.forEach((a, i) => {
+    const v = vals[i], tr = h("tr"), n = h("td"); n.innerHTML = `<b>${esc(a.name)}</b>`; tr.append(n);
+    const w = h("td"); if (v !== null) { const bar = h("div", "bar"); bar.style.background = colourOf(i); bar.style.width = (Math.log10(Math.max(10, Math.min(v, 1e15))) / maxLog * 100) + "%"; w.append(bar, h("div", "val", "≈ " + words(v) + " steps")); } else w.textContent = pretty(a.time) || "?"; tr.append(w);
+    const sp = growth(a.space), m = h("td", "hide-s"); m.textContent = sp ? (pretty(a.space) === "O(1)" ? "a few variables" : "≈ " + words(sp(LIMIT)) + " values") : pretty(a.space) || "?"; tr.append(m);
+    const vd = h("td"); const tag = v === null ? ["meh", "depends"] : v <= 1e7 ? ["ok", "Fast ✓"] : v <= 1e9 ? ["meh", "Borderline ⚠"] : ["no", "Too slow (TLE) ✗"]; vd.append(h("span", "verd " + tag[0], tag[1])); tr.append(vd);
+    tb.append(tr);
+  });
+  vc.append(tb);
+  const note = h("p", "note"); note.innerHTML = md("Rough rule of thumb: about **10⁸ simple steps take one second**. Big-O ignores constant factors, so treat these as estimates, not exact timings. When two approaches have the same speed, the one with less **extra memory** usually wins in interviews.");
+  vc.append(note); v.append(vc); glossify(v);
+}
+
+// ---------- playback ----------
 function confetti() {
   const box = h("div", "confetti"); const cols = ["#2f5bff", "#ffcf3f", "#12b76a", "#ff8a3d", "#a855f7", "#f04461"];
   for (let i = 0; i < 70; i++) { const c = h("i"); c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % cols.length];
@@ -361,38 +735,30 @@ function confetti() {
     c.style.animationDuration = (1.6 + Math.random() * 1.4) + "s"; c.style.animationDelay = (Math.random() * .3) + "s"; box.append(c); }
   document.body.append(box); setTimeout(() => box.remove(), 3500);
 }
-
-let cur = -1, timer = null, speed = 1, prevVars = {};
-function show(i) {
-  const target = Math.max(0, Math.min(frames.length - 1, i)), back = target < cur; cur = target; const f = frames[cur];
-  for (const [key, v] of Object.entries(views)) {
-    const d = f[key]; v.body.parentElement.style.display = d ? "" : "none"; if (!d) continue;
-    if (d.type === "array") R.array(v, d); else if (d.type === "bars") R.bars(v, d); else if (d.type === "map") R.map(v, d);
-    else if (d.type === "stack" || d.type === "queue" || d.type === "list") R.seq(v, d, d.type);
-    else if (d.type === "grid") R.grid(v, d); else if (d.type === "graph") R.graph(v, d);
-  }
-  codeLines.forEach((l, k) => l.classList.toggle("on", f.line === k + 1));
-  if (codeHl) { if (f.line) { codeHl.style.opacity = 1; codeHl.style.top = ((f.line - 1) * 26) + "px"; } else codeHl.style.opacity = 0; }
-  varsB.innerHTML = ""; const vars = f.vars || {}; varsP.style.display = Object.keys(vars).length ? "" : "none";
-  for (const [k, val] of Object.entries(vars)) { const e = h("div", "v" + (!back && fmt(prevVars[k]) !== fmt(val) ? " ch" : "")); e.append(h("span", "", k), h("b", "", fmt(val))); varsB.append(e); }
-  prevVars = vars;
-  const done = f.result !== undefined; resP.style.display = done ? "" : "none"; resB.innerHTML = "";
-  if (done) { resB.append(h("div", "ok", "✓"), h("div", "big", fmt(f.result))); if (cur === frames.length - 1 && !back && !qs.has("noconfetti")) confetti(); }
-  const tx = $("#cap"); tx.innerHTML = md(f.caption); tx.classList.remove("in"); void tx.offsetWidth; tx.classList.add("in");
-  $("#no").textContent = String(cur + 1).padStart(2, "0");
-  caption.querySelector(".phase")?.remove(); caption.classList.toggle("has-phase", !!f.phase); if (f.phase) caption.append(h("div", "phase", f.phase));
-  [...rail.children].forEach((d, k) => { d.className = k < cur ? "past" : k === cur ? "now" : ""; });
-  $("#step").textContent = (cur + 1) + " / " + frames.length;
+const quizOpen = () => frames[cur]?.quiz && answered[ai + ":" + cur] === undefined;
+function play(on) {
+  clearInterval(timer); timer = null; $("#play").textContent = on ? "❚❚ Pause" : "▶ Play";
+  if (on) { if (cur >= frames.length - 1) show(0); timer = setInterval(() => {
+    if (quizOpen() && !qs.has("autoplay")) { play(false); $(".quiz")?.classList.remove("nudge"); void $(".quiz")?.offsetWidth; $(".quiz")?.classList.add("nudge"); return; }
+    if (cur >= frames.length - 1) return play(false); show(cur + 1); }, 1900 / speed); }
 }
-function play(on) { clearInterval(timer); timer = null; $("#play").textContent = on ? "❚❚ Pause" : "▶ Play"; if (on) { if (cur >= frames.length - 1) show(0); timer = setInterval(() => { if (cur >= frames.length - 1) return play(false); show(cur + 1); }, 1900 / speed); } }
 $("#prev").onclick = () => { play(false); show(cur - 1); }; $("#next").onclick = () => { play(false); show(cur + 1); };
 $("#play").onclick = () => play(!timer);
 $("#speed").onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 0.5 : 1; $("#speed").textContent = speed + "×"; if (timer) play(true); };
-const flip = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "midnight" ? "paper" : "midnight"; };
+const flip = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "midnight" ? "paper" : "midnight"; store.set("lcdsa-theme", r.dataset.theme); };
 $("#theme").onclick = flip;
-addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { play(false); show(cur + 1); } else if (e.key === "ArrowLeft") { play(false); show(cur - 1); } else if (e.key === " ") { e.preventDefault(); play(!timer); } else if (e.key.toLowerCase() === "t") flip(); });
-window.__show = show; window.__frames = frames.length;
-show(0);
+addEventListener("keydown", (e) => {
+  if (e.target.closest?.("button") && e.key === " ") return;
+  const inCmp = !$("#cmpView").hidden;
+  if (e.key === "ArrowRight" && !inCmp) { play(false); show(cur + 1); } else if (e.key === "ArrowLeft" && !inCmp) { play(false); show(cur - 1); }
+  else if (e.key === " " && !inCmp) { e.preventDefault(); play(!timer); } else if (e.key.toLowerCase() === "t") flip();
+  else if (e.key.toLowerCase() === "c" && APPS.length > 1) openCompare(); else if (/^[1-9]$/.test(e.key) && APPS[+e.key - 1]) openApproach(+e.key - 1);
+});
+window.__show = (i) => show(i); window.__approach = (i) => openApproach(i); window.__compare = () => openCompare(); window.__lang = (l) => setLang(NL(l));
+Object.defineProperty(window, "__frames", { get: () => frames.length });
+const startA = Math.max(0, Math.min(APPS.length - 1, (parseInt(qs.get("approach")) || 1) - 1));
+openApproach(qs.has("approach") ? startA : 0);
+if (qs.get("view") === "compare" && APPS.length > 1) openCompare();
 if (qs.has("autoplay")) play(true);
 </script>
 </body></html>

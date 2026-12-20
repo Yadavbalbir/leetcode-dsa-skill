@@ -6,822 +6,971 @@
   "BFS",
   "Grid"
  ],
- "input": "4 × 5 grid",
- "code": {
-  "lang": "python",
-  "lines": [
-   "def numIslands(grid):",
-   "    rows, cols = len(grid), len(grid[0])",
-   "    count = 0",
-   "    for r in range(rows):",
-   "        for c in range(cols):",
-   "            if grid[r][c] == \"1\":",
-   "                count += 1",
-   "                queue = deque([(r, c)])",
-   "                grid[r][c] = \"0\"  # mark visited",
-   "                while queue:",
-   "                    x, y = queue.popleft()",
-   "                    for nx, ny in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):",
-   "                        if 0<=nx<rows and 0<=ny<cols and grid[nx][ny]==\"1\":",
-   "                            grid[nx][ny] = \"0\"",
-   "                            queue.append((nx, ny))",
-   "    return count"
-  ]
- },
- "frames": [
+ "maxN": 90000,
+ "summary": "A grid has land (1) and water (0). Land cells that touch up, down, left or right belong to the same island. **Count the islands.**",
+ "input": "4 × 5 grid → 3",
+ "approaches": [
   {
-   "caption": "**1** = land, **0** = water. An island is land connected up, down, left or right. Scan every cell.",
-   "line": 4,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
+   "name": "BFS flood fill",
+   "idea": "Scan the grid. On unvisited land, count a new island and use **BFS** with a queue to mark all its land as visited.",
+   "time": "O(rows × cols)",
+   "space": "O(rows × cols)",
+   "opsLabel": "land cells visited",
+   "pros": [
+    "Visits each cell a constant number of times"
+   ],
+   "cons": [
+    "The queue can grow large on big islands"
+   ],
+   "code": {
+    "python": [
+     "def numIslands(grid):",
+     "    rows, cols = len(grid), len(grid[0])",
+     "    count = 0",
+     "    for r in range(rows):",
+     "        for c in range(cols):",
+     "            if grid[r][c] == \"1\":",
+     "                count += 1",
+     "                queue = deque([(r, c)])",
+     "                grid[r][c] = \"0\"  # mark visited",
+     "                while queue:",
+     "                    x, y = queue.popleft()",
+     "                    for nx, ny in ((x+1, y), (x-1, y), (x, y+1), (x, y-1)):",
+     "                        if 0 <= nx < rows and 0 <= ny < cols and grid[nx][ny] == \"1\":",
+     "                            grid[nx][ny] = \"0\"",
+     "                            queue.append((nx, ny))",
+     "    return count"
     ],
-    "states": {}
-   },
-   "queue": {
-    "type": "queue",
-    "name": "queue",
-    "items": []
-   },
-   "vars": {
-    "count": 0
-   },
-   "phase": "Scan"
-  },
-  {
-   "caption": "Cell (0,0) is **new land** → island #1. Put it in the queue and mark it visited.",
-   "line": 8,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
+    "cpp": [
+     "int numIslands(vector<vector<char>>& grid) {",
+     "    int rows = grid.size(), cols = grid[0].size(), count = 0;",
+     "    int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};",
+     "    for (int r = 0; r < rows; r++) {",
+     "        for (int c = 0; c < cols; c++) {",
+     "            if (grid[r][c] != '1') continue;",
+     "            count++;",
+     "            queue<pair<int, int>> q;",
+     "            q.push({r, c});",
+     "            grid[r][c] = '0';  // mark visited",
+     "            while (!q.empty()) {",
+     "                auto [x, y] = q.front(); q.pop();",
+     "                for (int k = 0; k < 4; k++) {",
+     "                    int nx = x + dr[k], ny = y + dc[k];",
+     "                    if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && grid[nx][ny] == '1') {",
+     "                        grid[nx][ny] = '0';",
+     "                        q.push({nx, ny});",
+     "                    }",
+     "                }",
+     "            }",
+     "        }",
+     "    }",
+     "    return count;",
+     "}"
     ],
-    "states": {
-     "0,0": "active"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": [
-     "(0,0)"
+    "java": [
+     "public int numIslands(char[][] grid) {",
+     "    int rows = grid.length, cols = grid[0].length, count = 0;",
+     "    int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};",
+     "    for (int r = 0; r < rows; r++) {",
+     "        for (int c = 0; c < cols; c++) {",
+     "            if (grid[r][c] != '1') continue;",
+     "            count++;",
+     "            Queue<int[]> q = new ArrayDeque<>();",
+     "            q.add(new int[]{r, c});",
+     "            grid[r][c] = '0';  // mark visited",
+     "            while (!q.isEmpty()) {",
+     "                int[] cell = q.poll();",
+     "                for (int[] d : dirs) {",
+     "                    int nx = cell[0] + d[0], ny = cell[1] + d[1];",
+     "                    if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && grid[nx][ny] == '1') {",
+     "                        grid[nx][ny] = '0';",
+     "                        q.add(new int[]{nx, ny});",
+     "                    }",
+     "                }",
+     "            }",
+     "        }",
+     "    }",
+     "    return count;",
+     "}"
     ]
    },
-   "vars": {
-    "count": 1,
-    "r": 0,
-    "c": 0
-   },
-   "phase": "BFS"
-  },
-  {
-   "caption": "Pop (0,0). Land neighbours (1,0), (0,1) join the queue.",
-   "line": 15,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "0,0": "active",
-     "1,0;0,1": "compare"
+   "frames": [
+    {
+     "caption": "**1** = land, **0** = water. Land cells touching up, down, left or right form one island. Scan every cell; when we hit new land, flood the whole island with BFS.",
+     "line": {
+      "python": 4,
+      "cpp": 4,
+      "java": 4
+     },
+     "phase": "Scan",
+     "ops": 0,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {}
+     },
+     "queue": {
+      "type": "queue",
+      "name": "queue",
+      "items": []
+     },
+     "vars": {
+      "count": 0
+     },
+     "why": "Each BFS marks a whole island as visited, so the scan will never count that island again. The number of times we start a BFS = the number of islands."
+    },
+    {
+     "caption": "Cell (0,0) is **new land** → island #1. Put it in the queue and mark it visited.",
+     "line": {
+      "python": 8,
+      "cpp": 9,
+      "java": 9
+     },
+     "phase": "BFS",
+     "ops": 1,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "0,0": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": [
+       "(0,0)"
+      ]
+     },
+     "vars": {
+      "count": 1,
+      "r": 0,
+      "c": 0
+     }
+    },
+    {
+     "caption": "Pop (0,0). Land neighbours (1,0), (0,1) join the queue.",
+     "line": {
+      "python": 15,
+      "cpp": 17,
+      "java": 17
+     },
+     "ops": 3,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "1,0;0,1": "compare",
+       "0,0": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": [
+       "(1,0)",
+       "(0,1)"
+      ]
+     },
+     "vars": {
+      "count": 1,
+      "r": 0,
+      "c": 0,
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "caption": "Pop (1,0). Land neighbours (1,1) join the queue.",
+     "line": {
+      "python": 15,
+      "cpp": 17,
+      "java": 17
+     },
+     "ops": 4,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "0,0": "window",
+       "0,1;1,1": "compare",
+       "1,0": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": [
+       "(0,1)",
+       "(1,1)"
+      ]
+     },
+     "vars": {
+      "count": 1,
+      "r": 0,
+      "c": 0,
+      "x": 1,
+      "y": 0
+     }
+    },
+    {
+     "caption": "Pop (0,1). No new land around it.",
+     "line": {
+      "python": 11,
+      "cpp": 12,
+      "java": 12
+     },
+     "ops": 4,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "0,0;1,0": "window",
+       "1,1": "compare",
+       "0,1": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": [
+       "(1,1)"
+      ]
+     },
+     "vars": {
+      "count": 1,
+      "r": 0,
+      "c": 0,
+      "x": 0,
+      "y": 1
+     }
+    },
+    {
+     "caption": "Pop (1,1). No new land around it.",
+     "line": {
+      "python": 11,
+      "cpp": 12,
+      "java": 12
+     },
+     "ops": 4,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "0,0;1,0;0,1": "window",
+       "1,1": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": []
+     },
+     "vars": {
+      "count": 1,
+      "r": 0,
+      "c": 0,
+      "x": 1,
+      "y": 1
+     }
+    },
+    {
+     "caption": "Queue empty: island #1 is **fully explored**. Keep scanning.",
+     "line": {
+      "python": 10,
+      "cpp": 11,
+      "java": 11
+     },
+     "ops": 4,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "0,1;1,1;1,0;0,0": "found"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": []
+     },
+     "vars": {
+      "count": 1,
+      "r": 0,
+      "c": 0
+     }
+    },
+    {
+     "caption": "Cell (2,2) is **new land** → island #2. Put it in the queue and mark it visited.",
+     "line": {
+      "python": 8,
+      "cpp": 9,
+      "java": 9
+     },
+     "phase": "BFS",
+     "ops": 5,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "0,1;1,1;1,0;0,0": "found",
+       "2,2": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": [
+       "(2,2)"
+      ]
+     },
+     "vars": {
+      "count": 2,
+      "r": 2,
+      "c": 2
+     },
+     "quiz": {
+      "q": "Why doesn't the scan count (0,1) or (1,1) as new islands later?",
+      "options": [
+       "They are water",
+       "BFS already marked them visited",
+       "The loop skips row 1"
+      ],
+      "answer": 1,
+      "explain": "BFS turned every cell of island #1 into visited, so the scan sees them as already done."
+     }
+    },
+    {
+     "caption": "Pop (2,2). No new land around it.",
+     "line": {
+      "python": 11,
+      "cpp": 12,
+      "java": 12
+     },
+     "ops": 5,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "0,1;1,1;1,0;0,0": "found",
+       "2,2": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": []
+     },
+     "vars": {
+      "count": 2,
+      "r": 2,
+      "c": 2,
+      "x": 2,
+      "y": 2
+     }
+    },
+    {
+     "caption": "Queue empty: island #2 is **fully explored**. Keep scanning.",
+     "line": {
+      "python": 10,
+      "cpp": 11,
+      "java": 11
+     },
+     "ops": 5,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "0,1;1,1;1,0;2,2;0,0": "found"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": []
+     },
+     "vars": {
+      "count": 2,
+      "r": 2,
+      "c": 2
+     }
+    },
+    {
+     "caption": "Cell (3,3) is **new land** → island #3. Put it in the queue and mark it visited.",
+     "line": {
+      "python": 8,
+      "cpp": 9,
+      "java": 9
+     },
+     "phase": "BFS",
+     "ops": 6,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "0,1;1,1;1,0;2,2;0,0": "found",
+       "3,3": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": [
+       "(3,3)"
+      ]
+     },
+     "vars": {
+      "count": 3,
+      "r": 3,
+      "c": 3
+     }
+    },
+    {
+     "caption": "Pop (3,3). Land neighbours (3,4) join the queue.",
+     "line": {
+      "python": 15,
+      "cpp": 17,
+      "java": 17
+     },
+     "ops": 7,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "3,4": "compare",
+       "0,1;1,1;1,0;2,2;0,0": "found",
+       "3,3": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": [
+       "(3,4)"
+      ]
+     },
+     "vars": {
+      "count": 3,
+      "r": 3,
+      "c": 3,
+      "x": 3,
+      "y": 3
+     }
+    },
+    {
+     "caption": "Pop (3,4). No new land around it.",
+     "line": {
+      "python": 11,
+      "cpp": 12,
+      "java": 12
+     },
+     "ops": 7,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "3,3": "window",
+       "0,1;1,1;1,0;2,2;0,0": "found",
+       "3,4": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": []
+     },
+     "vars": {
+      "count": 3,
+      "r": 3,
+      "c": 3,
+      "x": 3,
+      "y": 4
+     }
+    },
+    {
+     "caption": "Queue empty: island #3 is **fully explored**. Keep scanning.",
+     "line": {
+      "python": 10,
+      "cpp": 11,
+      "java": 11
+     },
+     "ops": 7,
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "3,3;0,1;3,4;1,1;1,0;2,2;0,0": "found"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "items": []
+     },
+     "vars": {
+      "count": 3,
+      "r": 3,
+      "c": 3
+     }
+    },
+    {
+     "caption": "Every cell checked. There are **3 islands**. Each cell is visited a constant number of times: O(rows × cols).",
+     "line": {
+      "python": 16,
+      "cpp": 23,
+      "java": 23
+     },
+     "phase": "Answer",
+     "grid": {
+      "type": "grid",
+      "name": "grid",
+      "values": [
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      ],
+      "states": {
+       "3,3;0,1;3,4;1,1;1,0;2,2;0,0": "found"
+      }
+     },
+     "vars": {
+      "count": 3
+     },
+     "result": 3
     }
-   },
-   "queue": {
-    "type": "queue",
-    "items": [
-     "(1,0)",
-     "(0,1)"
-    ]
-   },
-   "vars": {
-    "count": 1,
-    "r": 0,
-    "c": 0,
-    "x": 0,
-    "y": 0
-   }
-  },
-  {
-   "caption": "Pop (1,0). Land neighbours (1,1) join the queue.",
-   "line": 15,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "0,0": "window",
-     "1,0": "active",
-     "0,1;1,1": "compare"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": [
-     "(0,1)",
-     "(1,1)"
-    ]
-   },
-   "vars": {
-    "count": 1,
-    "r": 0,
-    "c": 0,
-    "x": 1,
-    "y": 0
-   }
-  },
-  {
-   "caption": "Pop (0,1). No new land around it.",
-   "line": 11,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "0,0;1,0": "window",
-     "0,1": "active",
-     "1,1": "compare"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": [
-     "(1,1)"
-    ]
-   },
-   "vars": {
-    "count": 1,
-    "r": 0,
-    "c": 0,
-    "x": 0,
-    "y": 1
-   },
-   "phase": "BFS"
-  },
-  {
-   "caption": "Pop (1,1). No new land around it.",
-   "line": 11,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "0,0;1,0;0,1": "window",
-     "1,1": "active"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": []
-   },
-   "vars": {
-    "count": 1,
-    "r": 0,
-    "c": 0,
-    "x": 1,
-    "y": 1
-   },
-   "phase": "BFS"
-  },
-  {
-   "caption": "Queue empty: island #1 is **fully explored**. Keep scanning.",
-   "line": 10,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "0,1;1,1;1,0;0,0": "found"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": []
-   },
-   "vars": {
-    "count": 1,
-    "r": 0,
-    "c": 0
-   }
-  },
-  {
-   "caption": "Cell (2,2) is **new land** → island #2. Put it in the queue and mark it visited.",
-   "line": 8,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "0,1;1,1;1,0;0,0": "found",
-     "2,2": "active"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": [
-     "(2,2)"
-    ]
-   },
-   "vars": {
-    "count": 2,
-    "r": 2,
-    "c": 2
-   },
-   "phase": "BFS"
-  },
-  {
-   "caption": "Pop (2,2). No new land around it.",
-   "line": 11,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "0,1;1,1;1,0;0,0": "found",
-     "2,2": "active"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": []
-   },
-   "vars": {
-    "count": 2,
-    "r": 2,
-    "c": 2,
-    "x": 2,
-    "y": 2
-   },
-   "phase": "BFS"
-  },
-  {
-   "caption": "Queue empty: island #2 is **fully explored**. Keep scanning.",
-   "line": 10,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "2,2;0,0;1,0;0,1;1,1": "found"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": []
-   },
-   "vars": {
-    "count": 2,
-    "r": 2,
-    "c": 2
-   }
-  },
-  {
-   "caption": "Cell (3,3) is **new land** → island #3. Put it in the queue and mark it visited.",
-   "line": 8,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "2,2;0,0;1,0;0,1;1,1": "found",
-     "3,3": "active"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": [
-     "(3,3)"
-    ]
-   },
-   "vars": {
-    "count": 3,
-    "r": 3,
-    "c": 3
-   },
-   "phase": "BFS"
-  },
-  {
-   "caption": "Pop (3,3). Land neighbours (3,4) join the queue.",
-   "line": 15,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "2,2;0,0;1,0;0,1;1,1": "found",
-     "3,3": "active",
-     "3,4": "compare"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": [
-     "(3,4)"
-    ]
-   },
-   "vars": {
-    "count": 3,
-    "r": 3,
-    "c": 3,
-    "x": 3,
-    "y": 3
-   }
-  },
-  {
-   "caption": "Pop (3,4). No new land around it.",
-   "line": 11,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "2,2;0,0;1,0;0,1;1,1": "found",
-     "3,3": "window",
-     "3,4": "active"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": []
-   },
-   "vars": {
-    "count": 3,
-    "r": 3,
-    "c": 3,
-    "x": 3,
-    "y": 4
-   },
-   "phase": "BFS"
-  },
-  {
-   "caption": "Queue empty: island #3 is **fully explored**. Keep scanning.",
-   "line": 10,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "2,2;0,0;1,0;0,1;1,1;3,3;3,4": "found"
-    }
-   },
-   "queue": {
-    "type": "queue",
-    "items": []
-   },
-   "vars": {
-    "count": 3,
-    "r": 3,
-    "c": 3
-   }
-  },
-  {
-   "caption": "Every cell checked. There are **3 islands**. Each cell is visited once: O(rows × cols).",
-   "line": 16,
-   "grid": {
-    "type": "grid",
-    "name": "grid",
-    "values": [
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "1",
-      "1",
-      "0",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "1",
-      "0",
-      "0"
-     ],
-     [
-      "0",
-      "0",
-      "0",
-      "1",
-      "1"
-     ]
-    ],
-    "states": {
-     "2,2;0,0;1,0;0,1;1,1;3,3;3,4": "found"
-    }
-   },
-   "vars": {
-    "count": 3
-   },
-   "result": 3,
-   "phase": "Answer"
+   ]
   }
  ]
 }
