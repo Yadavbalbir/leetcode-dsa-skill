@@ -4,6 +4,9 @@ You describe the animation as JSON; `scripts/make_visual.py` checks it and turns
 You only write data, never HTML. The page has:
 
 - a plain-language **problem card**;
+- one **Concept tab per core idea** (opens first): the concept in one line, an everyday analogy, a small
+  animation of how it works under the hood, how to spot it in a problem, the cost of each operation, common
+  mistakes, and more problems that use it;
 - one **tab per approach** (brute force → better → best), each with its own animation, plus a
   **Compare** tab: time and space side by side, pros and cons, a chart of how the work grows, and a verdict
   (fast / borderline / too slow) at the problem's real input limit;
@@ -50,6 +53,30 @@ Top level:
 - `glossary` (optional): extra terms, `{"monotonic stack": "A stack kept in sorted order..."}`. Common terms are
   built in.
 - `lang` (optional): the language tab shown first (`"python"`, `"cpp"` or `"java"`). Use the learner's language.
+
+`concepts` (strongly recommended, 1–2 items): the core idea(s) the solution is built on, taught on their own before
+any approach. Each concept:
+
+```json
+{
+  "name": "Hash map",
+  "oneLine": "A **hash map** finds any key in about **one step**, however many keys it holds.",
+  "analogy": "A coat check: your token number tells the attendant exactly which hook to walk to.",
+  "signals": ["\"Find a **pair** that adds up to…\"", "\"Have I **seen this before**?\""],
+  "costs": [["Insert", "O(1)", "on average"], ["Look up", "O(1)", "on average"], ["Worst case", "O(n)", "every key collides"]],
+  "mistakes": ["Using the same element twice", "Forgetting the extra O(n) memory"],
+  "related": [{"number": 217, "title": "Contains Duplicate"}, {"number": 242, "title": "Valid Anagram"}],
+  "frames": [ { "caption": "Inside, a hash map is just an **array of buckets**.", "buckets": { "type": "array", "values": ["·", "·", "·"] } } ]
+}
+```
+
+- `frames` animate the **concept itself on a tiny example**, not the LeetCode problem: how a hash map puts keys in
+  buckets and jumps to one, how two pointers discard an element each step on a sorted list, how BFS spreads in
+  rings. 5–10 frames, no `line` (there's no code here), and one `quiz`. Contrast it with the naive way when that
+  makes the point (a plain list searched one by one).
+- `analogy`: something from everyday life, one or two sentences. `signals`: the words or shapes in a problem that
+  should make the learner think of this concept. `related`: only problems you're sure of, by number and title.
+- A problem built on two ideas gets two concepts (Trapping Rain Water: the water-level rule, then two pointers).
 
 Each approach:
 
@@ -121,7 +148,7 @@ y 30 and x every 15.
 
 ## Page options
 
-- The learner can press **1–9** to switch approaches, **C** for Compare, **T** for the dark theme, ← → and Space
+- The learner can press **0** for the first concept, **1–9** to switch approaches, **C** for Compare, **T** for the dark theme, ← → and Space
   to step and play.
 - URL options: `?lang=cpp`, `?approach=2`, `?view=compare`, `?theme=midnight`, `?autoplay` (good for screen
   recordings).

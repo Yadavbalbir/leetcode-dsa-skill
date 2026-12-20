@@ -232,8 +232,8 @@ svg.gr text{font-family:"JetBrains Mono",monospace;font-weight:700;text-anchor:m
 .acard .idea{font-size:15px;line-height:1.5;opacity:.85}
 .cx-row{display:flex;gap:8px;flex-wrap:wrap}
 .pc{margin:0;padding:0;list-style:none;font-size:14.5px;display:flex;flex-direction:column;gap:5px;line-height:1.4}
-.pc li{display:flex;gap:8px}
-.pc li::before{content:"✓";color:var(--green);font-weight:700;flex:0 0 auto}
+.pc li{display:block;position:relative;padding-left:22px}
+.pc li::before{content:"✓";color:var(--green);font-weight:700;position:absolute;left:0;top:0}
 .pc.cons li::before{content:"✗";color:var(--red)}
 .acard .ex{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 .acard .ex b{color:var(--ink);font-family:"JetBrains Mono"}
@@ -259,6 +259,25 @@ svg.gr text{font-family:"JetBrains Mono",monospace;font-weight:700;text-anchor:m
 .note{font-size:13.5px;color:var(--muted);line-height:1.55}
 @media (max-width:560px){.vt{font-size:13px}.vt .hide-s{display:none}.summary{flex-direction:column;gap:8px}.apphead h2{font-size:18px}}
 .gc.s-active,.gc.s-found{transform:scale(1.06)}
+.tab.concept{border-color:#e8b400;background:linear-gradient(180deg,#fff8dc,var(--card))}
+[data-theme=midnight] .tab.concept{background:linear-gradient(180deg,#2c2410,var(--card))}
+.tab.concept .k{background:var(--yellow);border-color:#e8b400;color:#3d2e00}
+.tab .cl{font:700 10.5px "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:#a86f00}
+.tab.concept.on{background:var(--ink);border-color:var(--ink)}.tab.concept.on .cl{color:var(--yellow)}
+.ctag{background:var(--yellow);color:#3d2e00;font:700 11px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.analogy{flex:1 1 100%;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px dashed #e8b400;border-radius:16px;padding:12px 16px;font-size:15.5px;line-height:1.55}
+.analogy .al{flex:0 0 auto;font:700 10.5px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:#a86f00;background:#fff3d6;border-radius:999px;padding:4px 9px;margin-top:2px}
+[data-theme=midnight] .analogy .al{background:#3a2c06}
+.cside{display:flex;flex-direction:column;gap:18px}
+.pc.sig li::before{content:"→";color:var(--blue)}
+table.ops{width:100%;border-collapse:collapse;font-size:14.5px}
+table.ops td{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:middle}
+table.ops tr:first-child td{border-top:0}
+table.ops .opn{color:var(--muted);font-size:13px}
+ul.rel{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+ul.rel b{font:700 12px "JetBrains Mono",monospace;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 7px;margin-right:9px}
+.gonext .watch{border:0;background:var(--blue);color:#fff;font:700 15px "Space Grotesk";padding:12px 18px;border-radius:14px;cursor:pointer;box-shadow:0 6px 18px rgba(47,91,255,.3);width:100%}
+@media (max-width:560px){.tab .cl{display:none}.analogy{flex-direction:column;gap:6px}}
 </style></head>
 <body>
 <div class="wrap">
@@ -309,7 +328,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null) e.textContent = txt; return e; };
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 const fmt = (v) => typeof v === "string" ? v : JSON.stringify(v);
-const md = (s) => esc(s || "").replace(/\*\*(.+?)\*\*/g, "<mark>$1</mark>").replace(/`(.+?)`/g, "<code>$1</code>");
+const md = (s) => esc(s || "").replace(/\*\*(.+?)\*\*/g, "<mark>$1</mark>").replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>").replace(/`(.+?)`/g, "<code>$1</code>");
 const NS = "http://www.w3.org/2000/svg", S = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 const qs = new URLSearchParams(location.search);
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -328,6 +347,7 @@ function build(raw) { const out = []; let acc = {}; for (const f of raw || []) {
 const RAW = Array.isArray(T.approaches) && T.approaches.length ? T.approaches
   : [{ name: T.approach || "Solution", idea: T.idea, time: T.time, space: T.space, pros: T.pros, cons: T.cons, code: T.code, frames: T.frames }];
 const APPS = RAW.map((a) => ({ ...a, code: normCode(a.code), frames: build(a.frames) }));
+const CONCEPTS = (Array.isArray(T.concepts) ? T.concepts : []).map((c) => ({ ...c, code: {}, frames: build(c.frames) }));
 let BEST = APPS.findIndex((a) => a.best); if (BEST < 0) BEST = APPS.length - 1;
 const ORDER = ["python", "cpp", "java"];
 const LANGS = [...new Set(APPS.flatMap((a) => Object.keys(a.code)))].sort((a, b) => ((ORDER.indexOf(a) + 1) || 99) - ((ORDER.indexOf(b) + 1) || 99));
@@ -425,11 +445,13 @@ if (T.summary || T.input) {
   sum.append(box); glossify(sum);
 } else sum.remove();
 const tabs = $("#tabs"), tabEls = [];
-if (APPS.length > 1) {
-  APPS.forEach((a, i) => { const b = h("button", "tab"); b.innerHTML = `<span class="k">${i + 1}</span>${esc(a.name || "Approach " + (i + 1))}${a.time ? ` <small>${esc(pretty(a.time))}</small>` : ""}${i === BEST ? ' <span class="star">★</span>' : ""}`;
-    b.onclick = () => openApproach(i); tabs.append(b); tabEls.push(b); });
-  const c = h("button", "tab cmp"); c.innerHTML = "⚖ Compare approaches"; c.onclick = openCompare; tabs.append(c); tabEls.push(c);
+const addTab = (key, cls, html, fn) => { const b = h("button", "tab " + cls); b.innerHTML = html; b.dataset.key = key; b.onclick = fn; tabs.append(b); tabEls.push(b); };
+if (APPS.length > 1 || CONCEPTS.length) {
+  CONCEPTS.forEach((c, i) => addTab("concept:" + i, "concept", `<span class="k">◆</span><span class="cl">Concept</span>${esc(c.name || "Concept")}`, () => openConcept(i)));
+  APPS.forEach((a, i) => addTab("app:" + i, "", `<span class="k">${i + 1}</span>${esc(a.name || "Approach " + (i + 1))}${a.time ? ` <small>${esc(pretty(a.time))}</small>` : ""}${APPS.length > 1 && i === BEST ? ' <span class="star">★</span>' : ""}`, () => openApproach(i)));
+  if (APPS.length > 1) addTab("cmp", "cmp", "⚖ Compare approaches", openCompare);
 } else tabs.remove();
+const markTab = (key) => tabEls.forEach((t) => t.classList.toggle("on", t.dataset.key === key));
 
 // ---------- syntax colours ----------
 const KW = new Set(("def return if elif else for while in not and or is class import from as with try except finally raise pass break continue lambda yield None True False self nonlocal global " +
@@ -461,7 +483,19 @@ if (LANGS.length < 2) langBox.style.display = "none";
 const workP = h("div", "card"); workP.append(h("h3", "", "Work done so far")); const workB = h("div", "work"), meter = h("div", "meter"); meter.append(h("i")); workP.append(workB, meter);
 const varsP = h("div", "card"); varsP.append(h("h3", "", "Variables")); const varsB = h("div", "vars"); varsP.append(varsB);
 const resP = h("div", "card"); resP.append(h("h3", "", "Answer")); const resB = h("div", "answer"); resP.append(resB);
-side.append(codeCard, workP, varsP, resP, h("div", "brand", "made with leetcode-dsa-skill"));
+const conceptSide = h("div", "cside");
+side.append(codeCard, conceptSide, workP, varsP, resP, h("div", "brand", "made with leetcode-dsa-skill"));
+function fillConceptSide(c) {
+  conceptSide.innerHTML = "";
+  const card = (title, body) => { const p = h("div", "card"); p.append(h("h3", "", title), body); conceptSide.append(p); return p; };
+  const list = (items, cls) => { const u = h("ul", "pc " + cls); items.forEach((x) => { const li = h("li"); li.innerHTML = md(x); u.append(li); }); return u; };
+  if (c.signals?.length) card("Spot it in a problem", list(c.signals, "sig"));
+  if (c.costs?.length) { const t = h("table", "ops"); c.costs.forEach(([op, cost, note]) => { const tr = h("tr"); tr.append(h("td", "", op)); const td = h("td"); const x = h("span", "cx " + RANK(cost)); x.textContent = pretty(cost); td.append(x); tr.append(td); tr.append(h("td", "opn", note || "")); t.append(tr); }); card("Cost of each operation", t); }
+  if (c.mistakes?.length) card("Common mistakes", list(c.mistakes, "cons"));
+  if (c.related?.length) { const u = h("ul", "rel"); c.related.forEach((r) => { const li = h("li"); li.innerHTML = `<b>${esc(r.number ?? "")}</b>${esc(r.title || "")}`; u.append(li); }); card("Same concept, more practice", u); }
+  if (APPS.length) { const go = h("button", "watch", "▶ Now see it in the solution"); go.onclick = () => openApproach(BEST); const p = h("div", "gonext"); p.append(go); conceptSide.append(p); }
+  glossify(conceptSide);
+}
 if (!LANGS.length) codeCard.style.display = "none";
 let codeLines = [];
 copyBtn.onclick = async () => { const lines = A().code[lang] || []; const text = lines.join("\n");
@@ -589,19 +623,28 @@ function render(v, d) {
 const stage = $("#stage"), caption = $("#caption"), rail = $("#rail"), legend = $("#legend"), apphead = $("#apphead");
 const TITLES = { map: "Hash map", stack: "Stack", queue: "Queue", grid: "Grid", graph: "Graph", array: "Array", bars: "Heights", list: "List" };
 const LEG = [["active", "Current", "var(--blue)"], ["compare", "Comparing", "var(--yellow)"], ["window", "In range", "var(--blueSoft)"], ["done", "Done", "var(--doneBg)"], ["found", "Answer", "var(--green)"], ["bad", "Rejected", "var(--redSoft)"]];
-let ai = -1, frames = [], views = {}, cur = -1, timer = null, speed = 1, prevVars = {}, finalOps = 0;
+let ai = -1, kind = "app", curKey = "", frames = [], views = {}, cur = -1, timer = null, speed = 1, prevVars = {}, finalOps = 0;
 const answered = {};
-const A = () => APPS[Math.max(0, ai)];
-function openApproach(i) {
-  play(false); ai = i; frames = A().frames; $("#appView").hidden = false; $("#cmpView").hidden = true; $("#dock").style.display = "";
-  tabEls.forEach((t, k) => t.classList.toggle("on", k === i));
-  // heading for this approach
-  apphead.innerHTML = ""; const a = A();
-  if (APPS.length > 1 || a.idea || a.time) {
+let CUR = APPS[0];
+const A = () => CUR;
+const openApproach = (i) => mount(APPS[i], "app", i);
+const openConcept = (i) => mount(CONCEPTS[i], "concept", i);
+function mount(ent, k, i) {
+  play(false); CUR = ent; kind = k; ai = k === "app" ? i : -1; curKey = k + ":" + i; frames = ent.frames;
+  $("#appView").hidden = false; $("#cmpView").hidden = true; $("#dock").style.display = frames.length ? "" : "none";
+  markTab(curKey);
+  apphead.innerHTML = ""; const a = ent;
+  codeCard.style.display = k === "concept" || !LANGS.length ? "none" : ""; conceptSide.style.display = k === "concept" ? "" : "none";
+  if (k === "concept") {
+    apphead.append(h("span", "ctag", "Core concept"), h("h2", "", a.name || "Concept"));
+    if (a.oneLine) { const d = h("div", "idea"); d.innerHTML = md(a.oneLine); apphead.append(d); }
+    if (a.analogy) { const an = h("div", "analogy"); an.append(h("span", "al", "Think of it like")); const t = h("div"); t.innerHTML = md(a.analogy); an.append(t); apphead.append(an); }
+    glossify(apphead); fillConceptSide(a);
+  } else if (APPS.length > 1 || a.idea || a.time) {
     apphead.append(h("h2", "", a.name || "Solution"));
     if (a.time) { const c = h("span", "cx " + RANK(a.time)); c.innerHTML = `<span>Time</span>${esc(pretty(a.time))}`; apphead.append(c); }
     if (a.space) { const c = h("span", "cx " + RANK(a.space)); c.innerHTML = `<span>Space</span>${esc(pretty(a.space))}`; apphead.append(c); }
-    if (APPS.length > 1 && ai === BEST) apphead.append(h("span", "bestb", "★ Recommended"));
+    if (APPS.length > 1 && i === BEST) apphead.append(h("span", "bestb", "★ Recommended"));
     if (a.idea) { const d = h("div", "idea"); d.innerHTML = md(a.idea); apphead.append(d); }
     glossify(apphead);
   }
@@ -647,7 +690,7 @@ function renderExtra(f) {
   const ex = $("#extra"); ex.innerHTML = "";
   if (f.why) { const d = h("details", "why"); d.append(h("summary", "", "Why?")); const p = h("p"); p.innerHTML = md(f.why); glossify(p); d.append(p); ex.append(d); }
   const q = f.quiz; if (!q || !Array.isArray(q.options)) return;
-  const key = ai + ":" + cur, box = h("div", "quiz"); box.append(h("div", "ql", "Quick check: you try"));
+  const key = curKey + ":" + cur, box = h("div", "quiz"); box.append(h("div", "ql", "Quick check: you try"));
   const qq = h("div", "q"); qq.innerHTML = md(q.q || q.question || ""); box.append(qq);
   const opts = h("div", "opts"), fb = h("div", "fb");
   const reveal = (pick) => {
@@ -664,7 +707,7 @@ const PAL = ["#f04461", "#ff8a3d", "#2f5bff", "#a855f7", "#0ea5e9"];
 const colourOf = (i) => (i === BEST ? "#12b76a" : PAL[[...APPS.keys()].filter((k) => k !== BEST).indexOf(i) % PAL.length]);
 function openCompare() {
   play(false); $("#appView").hidden = true; const v = $("#cmpView"); v.hidden = false; $("#dock").style.display = "none";
-  tabEls.forEach((t, k) => t.classList.toggle("on", k === tabEls.length - 1));
+  markTab("cmp");
   v.innerHTML = "";
   const lead = h("div", "cmp-lead"); lead.innerHTML = md(T.compareNote || `Same problem, ${APPS.length} different ideas. Each one trades **speed**, **memory** and **how easy it is to write**. Big-O shows how the work grows when the input gets bigger.`); v.append(lead);
   // cards
@@ -735,7 +778,7 @@ function confetti() {
     c.style.animationDuration = (1.6 + Math.random() * 1.4) + "s"; c.style.animationDelay = (Math.random() * .3) + "s"; box.append(c); }
   document.body.append(box); setTimeout(() => box.remove(), 3500);
 }
-const quizOpen = () => frames[cur]?.quiz && answered[ai + ":" + cur] === undefined;
+const quizOpen = () => frames[cur]?.quiz && answered[curKey + ":" + cur] === undefined;
 function play(on) {
   clearInterval(timer); timer = null; $("#play").textContent = on ? "❚❚ Pause" : "▶ Play";
   if (on) { if (cur >= frames.length - 1) show(0); timer = setInterval(() => {
@@ -752,12 +795,12 @@ addEventListener("keydown", (e) => {
   const inCmp = !$("#cmpView").hidden;
   if (e.key === "ArrowRight" && !inCmp) { play(false); show(cur + 1); } else if (e.key === "ArrowLeft" && !inCmp) { play(false); show(cur - 1); }
   else if (e.key === " " && !inCmp) { e.preventDefault(); play(!timer); } else if (e.key.toLowerCase() === "t") flip();
-  else if (e.key.toLowerCase() === "c" && APPS.length > 1) openCompare(); else if (/^[1-9]$/.test(e.key) && APPS[+e.key - 1]) openApproach(+e.key - 1);
+  else if (e.key.toLowerCase() === "c" && APPS.length > 1) openCompare(); else if (e.key === "0" && CONCEPTS.length) openConcept(0); else if (/^[1-9]$/.test(e.key) && APPS[+e.key - 1]) openApproach(+e.key - 1);
 });
-window.__show = (i) => show(i); window.__approach = (i) => openApproach(i); window.__compare = () => openCompare(); window.__lang = (l) => setLang(NL(l));
+window.__show = (i) => show(i); window.__approach = (i) => openApproach(i); window.__compare = () => openCompare(); window.__concept = (i) => openConcept(i || 0); window.__lang = (l) => setLang(NL(l));
 Object.defineProperty(window, "__frames", { get: () => frames.length });
 const startA = Math.max(0, Math.min(APPS.length - 1, (parseInt(qs.get("approach")) || 1) - 1));
-openApproach(qs.has("approach") ? startA : 0);
+if (qs.has("approach") || !CONCEPTS.length) openApproach(qs.has("approach") ? startA : 0); else openConcept(0);
 if (qs.get("view") === "compare" && APPS.length > 1) openCompare();
 if (qs.has("autoplay")) play(true);
 </script>

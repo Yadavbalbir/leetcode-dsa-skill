@@ -41,20 +41,26 @@ Go through these in order, one per message. Skip or merge steps for easy problem
    to do the next move.
 3. **Brute force.** The simplest correct idea, its time and space complexity, and how much work it does at the
    problem's real limit ("n can be 10^4, so about 10^8 pair checks"). Question: "Why is this too slow?"
-4. **The key insight.** The one observation that makes it fast, and the pattern's name (two pointers,
-   sliding window, hash map, BFS, DP, ...). **Make the first visual here.** Question about the insight.
-5. **Compare the approaches.** A small table: each approach (brute force, any useful middle step, the best one)
+4. **The core concept.** Before the trick for this problem, teach the idea it's built on (hash map, two
+   pointers, BFS, prefix sums, binary search, DP, ...), as if the user has never met it: one plain sentence, an
+   everyday analogy, how it works under the hood (for a hash map: a hash function turns the key into a bucket
+   number, so a lookup jumps straight there), what it costs, and the clues that say "use this" in a problem.
+   **Make the visual here** and point to its Concept tab. Question: a tiny check on the concept itself
+   ("which bucket does 7 go into if we use key % 5?"). If they already know it, keep this to two lines.
+5. **The key insight.** The one observation that makes it fast, and the pattern's name (two pointers,
+   sliding window, hash map, BFS, DP, ...), and how the concept from step 4 applies here. Question about the insight.
+6. **Compare the approaches.** A small table: each approach (brute force, any useful middle step, the best one)
    with time, space, one pro and one con, and which one you'd pick in an interview and why. Question: "If memory
    were very tight, which would you choose?"
-6. **The plan.** The algorithm as 3 to 6 plain-English steps. Question: let them fill in one blank step.
-7. **Code, line by line.** Over several messages: show the next 1 to 3 lines with a one-line explanation of
+7. **The plan.** The algorithm as 3 to 6 plain-English steps. Question: let them fill in one blank step.
+8. **Code, line by line.** Over several messages: show the next 1 to 3 lines with a one-line explanation of
    each. Every second or third piece, ask the user to write or predict the next line before you show it.
    Accept any correct version of theirs and keep going in their style.
-8. **Dry run.** Trace the finished code on the example: a small table of the variables after each loop.
+9. **Dry run.** Trace the finished code on the example: a small table of the variables after each loop.
    **Make the second visual here** (or reuse the first with the code shown). Ask them to fill one row.
-9. **Edge cases and complexity.** Ask them first: "What's the time and space complexity?" Then confirm.
+10. **Edge cases and complexity.** Ask them first: "What's the time and space complexity?" Then confirm.
    Run the code mentally on the edge cases from step 1.
-10. **Wrap-up.** A short summary card: the pattern, the key insight in one line, complexity, and the full
+11. **Wrap-up.** A short summary card: the pattern, the key insight in one line, complexity, and the full
    final code in their language (offer the other two: Python, C++, Java). Then 2 or 3 similar problems (number and title, only ones you are sure of), and offer a
    3-question quiz.
 
@@ -65,6 +71,7 @@ Go through these in order, one per message. Skip or merge steps for easy problem
 - **skip to code** / **full code**: jump ahead (still explain it briefly). **quiz me**: 3 quick questions.
 - **another language** (or "in C++", "in Java"): re-show the code so far in that language.
 - **compare**: show the approaches side by side again (and the Compare tab of the visual).
+- **concept** (or "explain hash maps"): teach or re-teach the core concept from step 4.
 - A new problem number: finish with a one-line summary and start Step 0 for the new one.
 
 ## Visuals
@@ -76,7 +83,7 @@ Make the animation on the problem's own example, matching what you are teaching 
   page per problem** with every approach you teach (brute force → best) as tabs, the code in Python, C++ and
   Java, a Compare tab, 1–3 quiz questions and "Why?" notes per approach. The page shows the data structure
   moving (array cells and pointers, hash map, stack or queue, grid, tree or graph, DP table) with the code line
-  highlighted. Build it at step 4 and point back to its tabs at steps 5 and 8.
+  highlighted. Give it a Concept tab for each core idea (see `concepts`). Build it at step 4 and point back to its tabs at steps 6 and 9.
   Then open it in the browser (`open` on macOS, `start` on Windows, `xdg-open` on Linux) and tell the user
   to use → or Space to step.
 - **If you are in a chat app that can show HTML, React or "artifacts" / "canvas"**: make one

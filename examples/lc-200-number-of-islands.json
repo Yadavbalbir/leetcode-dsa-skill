@@ -310,8 +310,8 @@
        ]
       ],
       "states": {
-       "0,0": "window",
        "0,1;1,1": "compare",
+       "0,0": "window",
        "1,0": "active"
       }
      },
@@ -372,8 +372,8 @@
        ]
       ],
       "states": {
-       "0,0;1,0": "window",
        "1,1": "compare",
+       "0,0;1,0": "window",
        "0,1": "active"
       }
      },
@@ -491,7 +491,7 @@
        ]
       ],
       "states": {
-       "0,1;1,1;1,0;0,0": "found"
+       "0,1;1,0;0,0;1,1": "found"
       }
      },
      "queue": {
@@ -547,8 +547,8 @@
        ]
       ],
       "states": {
-       "0,1;1,1;1,0;0,0": "found",
-       "2,2": "active"
+       "2,2": "active",
+       "0,1;1,0;0,0;1,1": "found"
       }
      },
      "queue": {
@@ -615,8 +615,8 @@
        ]
       ],
       "states": {
-       "0,1;1,1;1,0;0,0": "found",
-       "2,2": "active"
+       "2,2": "active",
+       "0,1;1,0;0,0;1,1": "found"
       }
      },
      "queue": {
@@ -673,7 +673,7 @@
        ]
       ],
       "states": {
-       "0,1;1,1;1,0;2,2;0,0": "found"
+       "2,2;1,1;0,1;1,0;0,0": "found"
       }
      },
      "queue": {
@@ -729,8 +729,8 @@
        ]
       ],
       "states": {
-       "0,1;1,1;1,0;2,2;0,0": "found",
-       "3,3": "active"
+       "3,3": "active",
+       "2,2;1,1;0,1;1,0;0,0": "found"
       }
      },
      "queue": {
@@ -788,8 +788,8 @@
       ],
       "states": {
        "3,4": "compare",
-       "0,1;1,1;1,0;2,2;0,0": "found",
-       "3,3": "active"
+       "3,3": "active",
+       "2,2;1,1;0,1;1,0;0,0": "found"
       }
      },
      "queue": {
@@ -849,8 +849,8 @@
       ],
       "states": {
        "3,3": "window",
-       "0,1;1,1;1,0;2,2;0,0": "found",
-       "3,4": "active"
+       "3,4": "active",
+       "2,2;1,1;0,1;1,0;0,0": "found"
       }
      },
      "queue": {
@@ -907,7 +907,7 @@
        ]
       ],
       "states": {
-       "3,3;0,1;3,4;1,1;1,0;2,2;0,0": "found"
+       "2,2;3,4;3,3;1,1;0,1;1,0;0,0": "found"
       }
      },
      "queue": {
@@ -962,13 +962,456 @@
        ]
       ],
       "states": {
-       "3,3;0,1;3,4;1,1;1,0;2,2;0,0": "found"
+       "2,2;3,4;3,3;1,1;0,1;1,0;0,0": "found"
       }
      },
      "vars": {
       "count": 3
      },
      "result": 3
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "name": "BFS on a grid",
+   "oneLine": "Treat the grid as a graph: each cell links to its 4 neighbours. **BFS** visits cells in rings of distance using a **queue**.",
+   "analogy": "Dropping a stone in a pond. The ripple reaches everything 1 metre away before anything 2 metres away. Or news spreading: you tell your friends, then they tell theirs.",
+   "signals": [
+    "Connected regions: \"islands\", \"provinces\", \"flood fill\"",
+    "**Shortest path** or fewest steps in an unweighted grid",
+    "Something **spreads** each minute (rotting oranges, fire)"
+   ],
+   "costs": [
+    [
+     "Visit every cell",
+     "O(rows × cols)",
+     "each cell enters the queue once"
+    ],
+    [
+     "Queue memory",
+     "O(rows × cols)",
+     "worst case"
+    ]
+   ],
+   "mistakes": [
+    "Marking visited when you **pop** instead of when you **push** (cells get added twice)",
+    "Forgetting the bounds check before reading a neighbour",
+    "Using recursion (DFS) on huge grids and hitting the recursion limit"
+   ],
+   "related": [
+    {
+     "number": 733,
+     "title": "Flood Fill"
+    },
+    {
+     "number": 695,
+     "title": "Max Area of Island"
+    },
+    {
+     "number": 994,
+     "title": "Rotting Oranges"
+    },
+    {
+     "number": 130,
+     "title": "Surrounded Regions"
+    }
+   ],
+   "frames": [
+    {
+     "caption": "**BFS** (breadth-first search) spreads out from a start cell like a **ripple in water**: first the cells 1 step away, then 2, then 3.",
+     "phase": "Idea",
+     "grid": {
+      "type": "grid",
+      "name": "steps from start",
+      "values": [
+       [
+        "0",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "states": {
+       "0,0": "active"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "name": "queue",
+      "items": [
+       "(0,0)"
+      ]
+     },
+     "why": "A queue is first in, first out, so every cell 1 step away is handled before any cell 2 steps away. That's what makes the ripple even."
+    },
+    {
+     "caption": "Take every cell at distance 0 out of the queue and add its unvisited neighbours: they are **1 step** away.",
+     "grid": {
+      "type": "grid",
+      "name": "steps from start",
+      "values": [
+       [
+        "0",
+        "1",
+        "·",
+        "·"
+       ],
+       [
+        "1",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "states": {
+       "0,0": "active",
+       "1,0;0,1": "compare"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "name": "queue",
+      "items": [
+       "(1,0)",
+       "(0,1)"
+      ]
+     },
+     "vars": {
+      "level": 1
+     }
+    },
+    {
+     "caption": "Take every cell at distance 1 out of the queue and add its unvisited neighbours: they are **2 steps** away.",
+     "grid": {
+      "type": "grid",
+      "name": "steps from start",
+      "values": [
+       [
+        "0",
+        "1",
+        "2",
+        "·"
+       ],
+       [
+        "1",
+        "2",
+        "·",
+        "·"
+       ],
+       [
+        "2",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "states": {
+       "0,0": "done",
+       "1,0;0,1": "active",
+       "2,0;1,1;0,2": "compare"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "name": "queue",
+      "items": [
+       "(2,0)",
+       "(1,1)",
+       "(0,2)"
+      ]
+     },
+     "vars": {
+      "level": 2
+     },
+     "quiz": {
+      "q": "Which cells come next, after the distance-2 cells?",
+      "options": [
+       "Cells 3 steps away",
+       "Cells 1 step away again",
+       "A random unvisited cell"
+      ],
+      "answer": 0,
+      "explain": "BFS goes level by level: the queue holds the distance-3 cells next."
+     }
+    },
+    {
+     "caption": "Take every cell at distance 2 out of the queue and add its unvisited neighbours: they are **3 steps** away.",
+     "grid": {
+      "type": "grid",
+      "name": "steps from start",
+      "values": [
+       [
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "·"
+       ],
+       [
+        "2",
+        "3",
+        "·",
+        "·"
+       ],
+       [
+        "3",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "states": {
+       "0,0;1,0;0,1": "done",
+       "2,0;1,1;0,2": "active",
+       "3,0;2,1;1,2;0,3": "compare"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "name": "queue",
+      "items": [
+       "(3,0)",
+       "(2,1)",
+       "(1,2)",
+       "(0,3)"
+      ]
+     },
+     "vars": {
+      "level": 3
+     }
+    },
+    {
+     "caption": "Take every cell at distance 3 out of the queue and add its unvisited neighbours: they are **4 steps** away.",
+     "grid": {
+      "type": "grid",
+      "name": "steps from start",
+      "values": [
+       [
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       [
+        "2",
+        "3",
+        "4",
+        "·"
+       ],
+       [
+        "3",
+        "4",
+        "·",
+        "·"
+       ]
+      ],
+      "states": {
+       "0,0;1,0;0,1;2,0;1,1;0,2": "done",
+       "3,0;2,1;1,2;0,3": "active",
+       "3,1;2,2;1,3": "compare"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "name": "queue",
+      "items": [
+       "(3,1)",
+       "(2,2)",
+       "(1,3)"
+      ]
+     },
+     "vars": {
+      "level": 4
+     }
+    },
+    {
+     "caption": "Take every cell at distance 4 out of the queue and add its unvisited neighbours: they are **5 steps** away.",
+     "grid": {
+      "type": "grid",
+      "name": "steps from start",
+      "values": [
+       [
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "3",
+        "4",
+        "5",
+        "·"
+       ]
+      ],
+      "states": {
+       "0,0;1,0;0,1;2,0;1,1;0,2;3,0;2,1;1,2;0,3": "done",
+       "3,1;2,2;1,3": "active",
+       "3,2;2,3": "compare"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "name": "queue",
+      "items": [
+       "(3,2)",
+       "(2,3)"
+      ]
+     },
+     "vars": {
+      "level": 5
+     }
+    },
+    {
+     "caption": "Take every cell at distance 5 out of the queue and add its unvisited neighbours: they are **6 steps** away.",
+     "grid": {
+      "type": "grid",
+      "name": "steps from start",
+      "values": [
+       [
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      ],
+      "states": {
+       "0,0;1,0;0,1;2,0;1,1;0,2;3,0;2,1;1,2;0,3;3,1;2,2;1,3": "done",
+       "3,2;2,3": "active",
+       "3,3": "compare"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "name": "queue",
+      "items": [
+       "(3,3)"
+      ]
+     },
+     "vars": {
+      "level": 6
+     }
+    },
+    {
+     "caption": "Each cell entered the queue **once** (we mark it when we add it). So BFS costs O(cells). In Number of Islands, one BFS = one whole island.",
+     "phase": "Takeaway",
+     "grid": {
+      "type": "grid",
+      "name": "steps from start",
+      "values": [
+       [
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      ],
+      "states": {
+       "0,0;1,0;0,1;2,0;1,1;0,2;3,0;2,1;1,2;0,3;3,1;2,2;1,3;3,2;2,3;3,3": "done"
+      }
+     },
+     "queue": {
+      "type": "queue",
+      "name": "queue",
+      "items": []
+     },
+     "result": "each cell once"
     }
    ]
   }

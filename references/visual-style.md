@@ -29,3 +29,11 @@ Match the player's v2 layout when you build an artifact by hand:
   language.
 - Under the caption: an optional "Why?" toggle and a "Quick check" quiz with option buttons that turn green or
   red and show a one-line explanation. A small colour key (Current, Comparing, Done, Answer) under the panels.
+
+## Concept tab
+
+Before the approach tabs, add a yellow-accented "Concept" tab per core idea: a "Core concept" badge and title, the
+idea in one sentence, a dashed "Think of it like" analogy box, a small animation of the concept on a toy example
+(no code), and side cards: "Spot it in a problem" (→ bullets), "Cost of each operation" (operation, Big-O chip,
+note), "Common mistakes" (✗ bullets), "Same concept, more practice" (problem number chips), and a "Now see it in
+the solution" button.

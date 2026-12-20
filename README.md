@@ -7,6 +7,8 @@ Send a LeetCode question number to your AI and learn it like you have a patient 
 - it builds the code **with you, line by line**, never dumping the whole solution;
 - it shows **an animation of what happens under the hood**: pointers moving, the hash map filling up, BFS
   spreading across a grid, water filling between bars.
+- it teaches the **core concept** first (how a hash map, two pointers or BFS really works, with an everyday
+  analogy, an under-the-hood animation, the clues that tell you to use it, and common mistakes);
 - it **compares approaches**: brute force vs better vs best, with time, memory, pros and cons, a chart of how the
   work grows, and whether each one is fast enough for the problem's real limits;
 - it teaches in **Python, C++ or Java** (switch the code tab any time);
@@ -58,6 +60,8 @@ otherwise as text diagrams.
 | `scripts/make_visual.py` | Turns a small JSON trace into a self-contained interactive page. Python 3, no packages. |
 | `references/` | The trace format and the visual style. |
 | `examples/` | Ready animations: [1 Two Sum](examples/lc-1-two-sum.html), [42 Trapping Rain Water](examples/lc-42-trapping-rain-water.html), [200 Number of Islands](examples/lc-200-number-of-islands.html). Download one and open it in a browser. |
+
+![Concept tab: how a hash map works](docs/concept.png)
 
 | Compare approaches | Code in Python, C++ or Java |
 |---|---|

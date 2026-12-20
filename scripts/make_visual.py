@@ -73,6 +73,20 @@ def check(t):
         code = code_of(a.get("code"))
         langs.append(set(code))
         errs += check_frames(a.get("frames"), code, where)
+    concepts = t.get("concepts", [])
+    if not isinstance(concepts, list): errs.append("'concepts' must be a list")
+    else:
+        for i, c in enumerate(concepts, 1):
+            where = f"concept {i} ({c.get('name', '?')})"
+            if not c.get("name"): errs.append(f"concept {i}: missing 'name'")
+            if not c.get("oneLine"): errs.append(f"{where}: add 'oneLine', the concept in one plain sentence")
+            for key in ("signals", "mistakes"):
+                if key in c and not isinstance(c[key], list): errs.append(f"{where}: '{key}' must be a list of short strings")
+            for row in c.get("costs", []):
+                if not (isinstance(row, list) and len(row) >= 2): errs.append(f"{where}: each 'costs' row is [\"operation\", \"O(...)\", \"note\"]")
+            for r in c.get("related", []):
+                if not (isinstance(r, dict) and r.get("title")): errs.append(f"{where}: each 'related' item is {{\"number\": 217, \"title\": \"Contains Duplicate\"}}")
+            if c.get("frames"): errs += check_frames(c["frames"], {}, where)
     if len({frozenset(s) for s in langs}) > 1: print("NOTE: approaches don't all have the same languages; the missing ones show a notice.")
     return errs
 
@@ -89,7 +103,8 @@ def main():
     html = open(PLAYER, encoding="utf-8").read().replace("/*__TRACE__*/", data)
     open(out, "w", encoding="utf-8").write(html)
     apps = trace.get("approaches") or [trace]
-    print(f"OK: {os.path.abspath(out)} ({len(apps)} approach{'es' if len(apps) > 1 else ''}, {sum(len(a['frames']) for a in apps)} steps)")
+    cs = trace.get("concepts") or []
+    print(f"OK: {os.path.abspath(out)} ({len(cs)} concept{'s' if len(cs) != 1 else ''}, {len(apps)} approach{'es' if len(apps) > 1 else ''}, {sum(len(a['frames']) for a in apps + cs if a.get('frames'))} steps)")
 
 if __name__ == "__main__":
     main()

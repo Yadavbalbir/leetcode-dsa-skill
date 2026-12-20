@@ -792,5 +792,390 @@
     }
    ]
   }
- ]
+ ],
+ "concepts": [
+  {
+   "name": "Hash map",
+   "oneLine": "A **hash map** stores key → value pairs and finds any key in about **one step**, however many keys it holds.",
+   "analogy": "A coat check. You hand over your coat and get token #42. Later, the attendant walks straight to hook 42 instead of searching every coat. The hash function is the rule that turns a key into a hook number.",
+   "signals": [
+    "\"Find a **pair** that adds up to / matches…\"",
+    "\"Have I **seen this before**?\" (duplicates)",
+    "\"**Count** how often each item appears\"",
+    "You need a fast lookup inside a loop"
+   ],
+   "costs": [
+    [
+     "Insert",
+     "O(1)",
+     "on average"
+    ],
+    [
+     "Look up",
+     "O(1)",
+     "on average"
+    ],
+    [
+     "Delete",
+     "O(1)",
+     "on average"
+    ],
+    [
+     "Worst case",
+     "O(n)",
+     "if every key collides"
+    ]
+   ],
+   "mistakes": [
+    "Using the **same element twice** (check the map *before* storing the current number)",
+    "Storing value → index but then looking up by index",
+    "Forgetting the map costs O(n) **extra memory**"
+   ],
+   "related": [
+    {
+     "number": 217,
+     "title": "Contains Duplicate"
+    },
+    {
+     "number": 242,
+     "title": "Valid Anagram"
+    },
+    {
+     "number": 49,
+     "title": "Group Anagrams"
+    },
+    {
+     "number": 128,
+     "title": "Longest Consecutive Sequence"
+    }
+   ],
+   "frames": [
+    {
+     "caption": "A hash map looks magical, but inside it's just an **array of buckets**. Let's store the numbers 11, 2, 15, 7, 3 in it.",
+     "phase": "Inside",
+     "buckets": {
+      "type": "array",
+      "name": "buckets",
+      "label": "Inside the hash map: 5 buckets",
+      "values": [
+       "·",
+       "·",
+       "·",
+       "·",
+       "·"
+      ]
+     },
+     "todo": {
+      "type": "queue",
+      "name": "to insert",
+      "items": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ]
+     },
+     "why": "Arrays can jump to any index instantly: `arr[3]` costs the same as `arr[0]`. A hash map uses that trick."
+    },
+    {
+     "caption": "Store **11**: the hash function says `11 % 5 = 1`, so it goes straight into bucket 1.",
+     "buckets": {
+      "type": "array",
+      "name": "buckets",
+      "label": "Inside the hash map: 5 buckets",
+      "values": [
+       "·",
+       "11",
+       "·",
+       "·",
+       "·"
+      ],
+      "pointers": {
+       "hash": 1
+      },
+      "states": {
+       "1": "active"
+      }
+     },
+     "todo": {
+      "type": "queue",
+      "name": "to insert",
+      "items": [
+       2,
+       15,
+       7,
+       3
+      ]
+     },
+     "vars": {
+      "key": 11,
+      "key % 5": 1
+     }
+    },
+    {
+     "caption": "Store **2**: the hash function says `2 % 5 = 2`, so it goes straight into bucket 2.",
+     "buckets": {
+      "type": "array",
+      "name": "buckets",
+      "label": "Inside the hash map: 5 buckets",
+      "values": [
+       "·",
+       "11",
+       "2",
+       "·",
+       "·"
+      ],
+      "pointers": {
+       "hash": 2
+      },
+      "states": {
+       "2": "active"
+      }
+     },
+     "todo": {
+      "type": "queue",
+      "name": "to insert",
+      "items": [
+       15,
+       7,
+       3
+      ]
+     },
+     "vars": {
+      "key": 2,
+      "key % 5": 2
+     }
+    },
+    {
+     "caption": "Store **15**: the hash function says `15 % 5 = 0`, so it goes straight into bucket 0.",
+     "buckets": {
+      "type": "array",
+      "name": "buckets",
+      "label": "Inside the hash map: 5 buckets",
+      "values": [
+       "15",
+       "11",
+       "2",
+       "·",
+       "·"
+      ],
+      "pointers": {
+       "hash": 0
+      },
+      "states": {
+       "0": "active"
+      }
+     },
+     "todo": {
+      "type": "queue",
+      "name": "to insert",
+      "items": [
+       7,
+       3
+      ]
+     },
+     "vars": {
+      "key": 15,
+      "key % 5": 0
+     },
+     "quiz": {
+      "q": "Which bucket will 7 go into? (7 % 5 = ?)",
+      "options": [
+       "Bucket 0",
+       "Bucket 2",
+       "Bucket 7"
+      ],
+      "answer": 1,
+      "explain": "7 % 5 = 2, so bucket 2, even though 2 is already there."
+     }
+    },
+    {
+     "caption": "Store **7**: `7 % 5 = 2`, but bucket 2 already holds 2. That's a **collision**, so both live in bucket 2.",
+     "buckets": {
+      "type": "array",
+      "name": "buckets",
+      "label": "Inside the hash map: 5 buckets",
+      "values": [
+       "15",
+       "11",
+       "2,7",
+       "·",
+       "·"
+      ],
+      "pointers": {
+       "hash": 2
+      },
+      "states": {
+       "2": "bad"
+      }
+     },
+     "todo": {
+      "type": "queue",
+      "name": "to insert",
+      "items": [
+       3
+      ]
+     },
+     "vars": {
+      "key": 7,
+      "key % 5": 2
+     },
+     "phase": "Collision",
+     "why": "Real hash maps use many more buckets and a better hash function, and they grow when they get full, so each bucket stays tiny on average."
+    },
+    {
+     "caption": "Store **3**: the hash function says `3 % 5 = 3`, so it goes straight into bucket 3.",
+     "buckets": {
+      "type": "array",
+      "name": "buckets",
+      "label": "Inside the hash map: 5 buckets",
+      "values": [
+       "15",
+       "11",
+       "2,7",
+       "3",
+       "·"
+      ],
+      "pointers": {
+       "hash": 3
+      },
+      "states": {
+       "3": "active"
+      }
+     },
+     "todo": {
+      "type": "queue",
+      "name": "to insert",
+      "items": []
+     },
+     "vars": {
+      "key": 3,
+      "key % 5": 3
+     }
+    },
+    {
+     "caption": "Now **look up 15**. No searching: compute `15 % 5 = 0` and jump straight to bucket 0. Found in **1 step**.",
+     "phase": "Lookup",
+     "buckets": {
+      "type": "array",
+      "name": "buckets",
+      "label": "Inside the hash map: 5 buckets",
+      "values": [
+       "15",
+       "11",
+       "2,7",
+       "3",
+       "·"
+      ],
+      "pointers": {
+       "hash": 0
+      },
+      "states": {
+       "0": "found"
+      }
+     },
+     "vars": {
+      "key": 15,
+      "key % 5": 0
+     }
+    },
+    {
+     "caption": "Look up **7**: `7 % 5 = 2`. Jump to bucket 2, check its 2 items. Still just a couple of steps.",
+     "buckets": {
+      "type": "array",
+      "name": "buckets",
+      "label": "Inside the hash map: 5 buckets",
+      "values": [
+       "15",
+       "11",
+       "2,7",
+       "3",
+       "·"
+      ],
+      "pointers": {
+       "hash": 2
+      },
+      "states": {
+       "2": "found"
+      }
+     },
+     "vars": {
+      "key": 7,
+      "key % 5": 2
+     }
+    },
+    {
+     "caption": "Compare a **plain list**: to find 3 you must check items one by one. Here that's 5 checks; with a million items, up to a million.",
+     "phase": "Compare",
+     "buckets": {
+      "type": "array",
+      "name": "buckets",
+      "label": "Inside the hash map: 5 buckets",
+      "values": [
+       "15",
+       "11",
+       "2,7",
+       "3",
+       "·"
+      ],
+      "pointers": {
+       "hash": 3
+      },
+      "states": {
+       "3": "found"
+      }
+     },
+     "plain": {
+      "type": "array",
+      "name": "plain list",
+      "label": "Without hashing: a plain list",
+      "values": [
+       11,
+       2,
+       15,
+       7,
+       3
+      ],
+      "pointers": {
+       "check": 4
+      },
+      "states": {
+       "0-3": "done",
+       "4": "found"
+      }
+     },
+     "vars": {
+      "hash map": "1 jump",
+      "plain list": "5 checks"
+     }
+    },
+    {
+     "caption": "That's why `need in seen` in Two Sum costs about **one step**: O(1) on average, instead of O(n) for scanning.",
+     "phase": "Takeaway",
+     "result": "lookup ≈ O(1)",
+     "buckets": {
+      "type": "array",
+      "name": "buckets",
+      "label": "Inside the hash map: 5 buckets",
+      "values": [
+       "15",
+       "11",
+       "2,7",
+       "3",
+       "·"
+      ],
+      "states": {
+       "0-4": "done"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "glossary": {
+  "hash function": "A rule that turns a key into a bucket number, like key % 5. The same key always gives the same bucket.",
+  "collision": "Two different keys landing in the same bucket. The map keeps both there and checks the few items in that bucket.",
+  "bucket": "One slot in the hash map's internal array. Each key is stored in the bucket its hash points to."
+ }
 }
