@@ -1,0 +1,373 @@
+{
+ "number": 1,
+ "title": "Two Sum",
+ "difficulty": "Easy",
+ "tags": [
+  "Hash map",
+  "O(n)"
+ ],
+ "input": "nums = [11,2,15,7,3], target = 9",
+ "code": {
+  "lang": "python",
+  "lines": [
+   "def twoSum(nums, target):",
+   "    seen = {}            # value -> index",
+   "    for i, x in enumerate(nums):",
+   "        need = target - x",
+   "        if need in seen:",
+   "            return [seen[need], i]",
+   "        seen[x] = i"
+  ]
+ },
+ "frames": [
+  {
+   "caption": "We want two numbers that add up to **9**. Start with an empty hash map `seen`.",
+   "line": 2,
+   "nums": {
+    "type": "array",
+    "name": "nums",
+    "values": [
+     11,
+     2,
+     15,
+     7,
+     3
+    ]
+   },
+   "seen": {
+    "type": "map",
+    "name": "seen",
+    "entries": []
+   },
+   "vars": {
+    "target": 9
+   }
+  },
+  {
+   "caption": "i = 0: pick **11**.",
+   "line": 3,
+   "nums": {
+    "type": "array",
+    "values": [
+     11,
+     2,
+     15,
+     7,
+     3
+    ],
+    "pointers": {
+     "i": 0
+    },
+    "states": {
+     "0": "active"
+    }
+   },
+   "vars": {
+    "target": 9,
+    "i": 0,
+    "x": 11
+   }
+  },
+  {
+   "caption": "Its partner must be `9 - 11` = **-2**.",
+   "line": 4,
+   "vars": {
+    "target": 9,
+    "i": 0,
+    "x": 11,
+    "need": -2
+   }
+  },
+  {
+   "caption": "Is -2 in `seen`? No.",
+   "line": 5
+  },
+  {
+   "caption": "Remember **11 \u2192 0** in the map, so a later number can find it in O(1).",
+   "line": 7,
+   "seen": {
+    "type": "map",
+    "name": "seen",
+    "entries": [
+     [
+      11,
+      0
+     ]
+    ],
+    "highlight": [
+     11
+    ]
+   },
+   "nums": {
+    "type": "array",
+    "values": [
+     11,
+     2,
+     15,
+     7,
+     3
+    ],
+    "pointers": {
+     "i": 0
+    },
+    "states": {
+     "0-0": "done"
+    }
+   }
+  },
+  {
+   "caption": "i = 1: pick **2**.",
+   "line": 3,
+   "nums": {
+    "type": "array",
+    "values": [
+     11,
+     2,
+     15,
+     7,
+     3
+    ],
+    "pointers": {
+     "i": 1
+    },
+    "states": {
+     "1": "active"
+    }
+   },
+   "vars": {
+    "target": 9,
+    "i": 1,
+    "x": 2
+   }
+  },
+  {
+   "caption": "Its partner must be `9 - 2` = **7**.",
+   "line": 4,
+   "vars": {
+    "target": 9,
+    "i": 1,
+    "x": 2,
+    "need": 7
+   }
+  },
+  {
+   "caption": "Is 7 in `seen`? No.",
+   "line": 5
+  },
+  {
+   "caption": "Remember **2 \u2192 1** in the map, so a later number can find it in O(1).",
+   "line": 7,
+   "seen": {
+    "type": "map",
+    "name": "seen",
+    "entries": [
+     [
+      11,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "highlight": [
+     2
+    ]
+   },
+   "nums": {
+    "type": "array",
+    "values": [
+     11,
+     2,
+     15,
+     7,
+     3
+    ],
+    "pointers": {
+     "i": 1
+    },
+    "states": {
+     "0-1": "done"
+    }
+   }
+  },
+  {
+   "caption": "i = 2: pick **15**.",
+   "line": 3,
+   "nums": {
+    "type": "array",
+    "values": [
+     11,
+     2,
+     15,
+     7,
+     3
+    ],
+    "pointers": {
+     "i": 2
+    },
+    "states": {
+     "2": "active"
+    }
+   },
+   "vars": {
+    "target": 9,
+    "i": 2,
+    "x": 15
+   }
+  },
+  {
+   "caption": "Its partner must be `9 - 15` = **-6**.",
+   "line": 4,
+   "vars": {
+    "target": 9,
+    "i": 2,
+    "x": 15,
+    "need": -6
+   }
+  },
+  {
+   "caption": "Is -6 in `seen`? No.",
+   "line": 5
+  },
+  {
+   "caption": "Remember **15 \u2192 2** in the map, so a later number can find it in O(1).",
+   "line": 7,
+   "seen": {
+    "type": "map",
+    "name": "seen",
+    "entries": [
+     [
+      11,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      15,
+      2
+     ]
+    ],
+    "highlight": [
+     15
+    ]
+   },
+   "nums": {
+    "type": "array",
+    "values": [
+     11,
+     2,
+     15,
+     7,
+     3
+    ],
+    "pointers": {
+     "i": 2
+    },
+    "states": {
+     "0-2": "done"
+    }
+   }
+  },
+  {
+   "caption": "i = 3: pick **7**.",
+   "line": 3,
+   "nums": {
+    "type": "array",
+    "values": [
+     11,
+     2,
+     15,
+     7,
+     3
+    ],
+    "pointers": {
+     "i": 3
+    },
+    "states": {
+     "3": "active"
+    }
+   },
+   "vars": {
+    "target": 9,
+    "i": 3,
+    "x": 7
+   }
+  },
+  {
+   "caption": "Its partner must be `9 - 7` = **2**.",
+   "line": 4,
+   "vars": {
+    "target": 9,
+    "i": 3,
+    "x": 7,
+    "need": 2
+   }
+  },
+  {
+   "caption": "Is 2 in `seen`? **Yes!** We saw it at index 1. One lookup, no second loop.",
+   "line": 5,
+   "seen": {
+    "type": "map",
+    "name": "seen",
+    "entries": [
+     [
+      11,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      15,
+      2
+     ]
+    ],
+    "highlight": [
+     2
+    ]
+   },
+   "nums": {
+    "type": "array",
+    "values": [
+     11,
+     2,
+     15,
+     7,
+     3
+    ],
+    "pointers": {
+     "i": 3
+    },
+    "states": {
+     "3": "active",
+     "1": "compare"
+    }
+   }
+  },
+  {
+   "caption": "Return **[1, 3]**: 2 + 7 = 9.",
+   "line": 6,
+   "nums": {
+    "type": "array",
+    "values": [
+     11,
+     2,
+     15,
+     7,
+     3
+    ],
+    "states": {
+     "1,3": "found"
+    }
+   },
+   "result": [
+    1,
+    3
+   ]
+  }
+ ]
+}
