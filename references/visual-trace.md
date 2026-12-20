@@ -65,3 +65,14 @@ y 30 and x every 15.
 - One change per frame. The caption explains that change, the highlight shows it, the code line matches it.
 - Show the moment that matters: when the key insight kicks in, put it in the caption with `**`.
 - End on the answer with `result` set and the winning cells `found`.
+
+## Extras that make a visual pop
+
+- `"phase": "Brute force"` on a frame puts a small tag on the caption (e.g. Idea, Scan, Found, Answer). Use it
+  at the 3–5 moments where the algorithm changes gear.
+- `"links": [[i, j, "7 + 2 = 9"]]` on an `array` panel draws a dashed arc under two cells with a label: use it
+  for the "aha" pair (two sum, palindrome ends, a swap).
+- `"theme": "midnight"` at the top level gives a dark version (the user can also press **T**, or open the page
+  with `?theme=midnight`). Default is the light Paper theme.
+- `?autoplay` in the URL starts playing at once (good for screen recordings); the last frame with a `result`
+  ends with a small confetti burst.

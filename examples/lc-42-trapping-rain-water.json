@@ -28,7 +28,7 @@
  },
  "frames": [
   {
-   "caption": "Water above a bar = **min(tallest on its left, tallest on its right) \u2212 its height**. Two pointers find that in one pass.",
+   "caption": "Water above a bar = **min(tallest on its left, tallest on its right) − its height**. Two pointers find that in one pass.",
    "line": 2,
    "height": {
     "type": "bars",
@@ -72,7 +72,8 @@
     "left_max": 0,
     "right_max": 0,
     "water": 0
-   }
+   },
+   "phase": "Idea"
   },
   {
    "caption": "height[l]=0 < height[r]=1, so the **right side is tall enough**; the left max decides. No water at index 0.",
@@ -123,10 +124,11 @@
     "left_max": 0,
     "right_max": 0,
     "water": 0
-   }
+   },
+   "phase": "Two pointers"
   },
   {
-   "caption": "height[r]=1 \u2264 height[l]=1, so the **left side is tall enough**; the right max decides. No water at index 11.",
+   "caption": "height[r]=1 ≤ height[l]=1, so the **left side is tall enough**; the right max decides. No water at index 11.",
    "line": 12,
    "height": {
     "type": "bars",
@@ -279,7 +281,7 @@
    }
   },
   {
-   "caption": "height[r]=2 \u2264 height[l]=2, so the **left side is tall enough**; the right max decides. No water at index 10.",
+   "caption": "height[r]=2 ≤ height[l]=2, so the **left side is tall enough**; the right max decides. No water at index 10.",
    "line": 12,
    "height": {
     "type": "bars",
@@ -330,7 +332,7 @@
    }
   },
   {
-   "caption": "height[r]=1 \u2264 height[l]=2, so the **left side is tall enough**; the right max decides. Trap **1** at index 9.",
+   "caption": "height[r]=1 ≤ height[l]=2, so the **left side is tall enough**; the right max decides. Trap **1** at index 9.",
    "line": 12,
    "height": {
     "type": "bars",
@@ -381,7 +383,7 @@
    }
   },
   {
-   "caption": "height[r]=2 \u2264 height[l]=2, so the **left side is tall enough**; the right max decides. No water at index 8.",
+   "caption": "height[r]=2 ≤ height[l]=2, so the **left side is tall enough**; the right max decides. No water at index 8.",
    "line": 12,
    "height": {
     "type": "bars",
@@ -681,7 +683,8 @@
     "right_max": 2,
     "water": 6
    },
-   "result": 6
+   "result": 6,
+   "phase": "Answer"
   }
  ]
 }

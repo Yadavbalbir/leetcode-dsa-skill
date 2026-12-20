@@ -19,7 +19,7 @@ def check(t):
         if not f.get("caption"): errs.append(f"frame {i}: missing 'caption'")
         if "line" in f and not (1 <= f["line"] <= max(n_lines, 1)): errs.append(f"frame {i}: 'line' {f['line']} is outside the code (1..{n_lines})")
         for k, v in f.items():
-            if k in ("caption", "line", "vars", "result"): continue
+            if k in ("caption", "line", "vars", "result", "phase"): continue
             if not isinstance(v, dict) or v.get("type") not in TYPES:
                 errs.append(f"frame {i}: panel '{k}' needs a 'type' from {sorted(TYPES)}"); continue
             ty = v["type"]

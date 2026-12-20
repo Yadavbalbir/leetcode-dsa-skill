@@ -6,7 +6,7 @@
   "BFS",
   "Grid"
  ],
- "input": "4 \u00d7 5 grid",
+ "input": "4 × 5 grid",
  "code": {
   "lang": "python",
   "lines": [
@@ -74,10 +74,11 @@
    },
    "vars": {
     "count": 0
-   }
+   },
+   "phase": "Scan"
   },
   {
-   "caption": "Cell (0,0) is **new land** \u2192 island #1. Put it in the queue and mark it visited.",
+   "caption": "Cell (0,0) is **new land** → island #1. Put it in the queue and mark it visited.",
    "line": 8,
    "grid": {
     "type": "grid",
@@ -126,7 +127,8 @@
     "count": 1,
     "r": 0,
     "c": 0
-   }
+   },
+   "phase": "BFS"
   },
   {
    "caption": "Pop (0,0). Land neighbours (1,0), (0,1) join the queue.",
@@ -295,7 +297,8 @@
     "c": 0,
     "x": 0,
     "y": 1
-   }
+   },
+   "phase": "BFS"
   },
   {
    "caption": "Pop (1,1). No new land around it.",
@@ -348,7 +351,8 @@
     "c": 0,
     "x": 1,
     "y": 1
-   }
+   },
+   "phase": "BFS"
   },
   {
    "caption": "Queue empty: island #1 is **fully explored**. Keep scanning.",
@@ -401,7 +405,7 @@
    }
   },
   {
-   "caption": "Cell (2,2) is **new land** \u2192 island #2. Put it in the queue and mark it visited.",
+   "caption": "Cell (2,2) is **new land** → island #2. Put it in the queue and mark it visited.",
    "line": 8,
    "grid": {
     "type": "grid",
@@ -451,7 +455,8 @@
     "count": 2,
     "r": 2,
     "c": 2
-   }
+   },
+   "phase": "BFS"
   },
   {
    "caption": "Pop (2,2). No new land around it.",
@@ -504,7 +509,8 @@
     "c": 2,
     "x": 2,
     "y": 2
-   }
+   },
+   "phase": "BFS"
   },
   {
    "caption": "Queue empty: island #2 is **fully explored**. Keep scanning.",
@@ -557,7 +563,7 @@
    }
   },
   {
-   "caption": "Cell (3,3) is **new land** \u2192 island #3. Put it in the queue and mark it visited.",
+   "caption": "Cell (3,3) is **new land** → island #3. Put it in the queue and mark it visited.",
    "line": 8,
    "grid": {
     "type": "grid",
@@ -607,7 +613,8 @@
     "count": 3,
     "r": 3,
     "c": 3
-   }
+   },
+   "phase": "BFS"
   },
   {
    "caption": "Pop (3,3). Land neighbours (3,4) join the queue.",
@@ -717,7 +724,8 @@
     "c": 3,
     "x": 3,
     "y": 4
-   }
+   },
+   "phase": "BFS"
   },
   {
    "caption": "Queue empty: island #3 is **fully explored**. Keep scanning.",
@@ -770,7 +778,7 @@
    }
   },
   {
-   "caption": "Every cell checked. There are **3 islands**. Each cell is visited once: O(rows \u00d7 cols).",
+   "caption": "Every cell checked. There are **3 islands**. Each cell is visited once: O(rows × cols).",
    "line": 16,
    "grid": {
     "type": "grid",
@@ -812,7 +820,8 @@
    "vars": {
     "count": 3
    },
-   "result": 3
+   "result": 3,
+   "phase": "Answer"
   }
  ]
 }
