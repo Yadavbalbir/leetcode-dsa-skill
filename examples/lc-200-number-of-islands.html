@@ -435,6 +435,7 @@ addEventListener("scroll", () => tip.classList.remove("on"), { passive: true });
 const hdr = $("#hdr");
 if (T.number) hdr.append(h("span", "pill", "LeetCode " + T.number));
 hdr.append(h("h1", "", T.title || "Algorithm"));
+document.title = T.title || "DSA visual";
 if (T.difficulty) hdr.append(h("span", "chip " + T.difficulty, T.difficulty));
 (T.tags || []).forEach((t, i) => hdr.append(h("span", "chip" + (i === 0 ? " hot" : ""), t)));
 const sum = $("#summary");
